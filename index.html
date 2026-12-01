@@ -447,6 +447,294 @@ button:disabled {
 
 .restart-quiz { margin-top:22px; }
 
+/* =====================================
+   FOURTH SECTION: OUR HOPES & DREAMS
+===================================== */
+
+.wishes-section {
+  display:none;
+  margin-top:35px;
+  padding-top:30px;
+  border-top:1px solid rgba(255,255,255,.3);
+  animation:fade .9s ease both;
+}
+
+.wishes-section.show { display:block; }
+
+.wishes-sky {
+  position:relative;
+  overflow:hidden;
+  min-height:610px;
+  margin-top:22px;
+  padding:30px 15px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(153,111,190,.45),transparent 55%),
+    radial-gradient(circle at 15% 80%,rgba(126,93,174,.28),transparent 35%),
+    linear-gradient(160deg,#21183e,#30204e 48%,#17152f);
+  box-shadow:0 20px 55px rgba(20,10,40,.35);
+  isolation:isolate;
+}
+
+.wishes-sky::before,
+.wishes-sky::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.wishes-sky::before {
+  background-image:
+    radial-gradient(2px 2px at 10% 15%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 82% 12%,#ffe7c6 50%,transparent 100%),
+    radial-gradient(1px 1px at 24% 38%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 75% 44%,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 50% 20%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 91% 70%,#ffe7c6 50%,transparent 100%),
+    radial-gradient(1px 1px at 12% 65%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 44% 85%,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 66% 91%,#fff 50%,transparent 100%);
+  opacity:.9;
+  animation:skyTwinkle 4s ease-in-out infinite alternate;
+}
+
+.wishes-sky::after {
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(8,5,25,.35) 100%);
+}
+
+.wishes-heading {
+  position:relative;
+  z-index:2;
+  font:normal clamp(27px,7vw,38px) Georgia,serif;
+  text-shadow:0 0 20px rgba(255,226,255,.45);
+  margin:0 0 10px;
+}
+
+.wishes-intro {
+  position:relative;
+  z-index:2;
+  max-width:330px;
+  margin:0 auto 20px;
+  font:13px/1.7 Arial,sans-serif;
+  color:#e9dcff;
+}
+
+.wishes-counter {
+  position:relative;
+  z-index:2;
+  font:11px Arial,sans-serif;
+  letter-spacing:.15em;
+  color:#f8eaff;
+  margin-bottom:22px;
+}
+
+.stars-container {
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px 17px;
+  max-width:440px;
+  margin:0 auto;
+  padding:12px 3px 25px;
+}
+
+.wish-star {
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  padding:0;
+  border-radius:50%;
+  background:transparent;
+  box-shadow:none;
+  line-height:1;
+  color:#fff2b8;
+  text-shadow:
+    0 0 8px #fff4bd,
+    0 0 18px #ffd978,
+    0 0 35px rgba(255,210,110,.9);
+  animation:starPulse 2.5s ease-in-out infinite;
+  transition:transform .3s,filter .3s;
+}
+
+.wish-star:hover {
+  transform:scale(1.25) rotate(8deg);
+  box-shadow:none;
+}
+
+.wish-star.big {
+  width:65px;
+  height:65px;
+  font-size:54px;
+}
+
+.wish-star.small {
+  width:43px;
+  height:43px;
+  font-size:34px;
+  color:#f4d9ff;
+  text-shadow:
+    0 0 8px #f4d9ff,
+    0 0 17px #d9aaff,
+    0 0 28px rgba(208,153,255,.9);
+}
+
+.wish-star:nth-child(3n) { animation-delay:.5s; }
+.wish-star:nth-child(4n) { animation-delay:1s; }
+.wish-star:nth-child(5n) { animation-delay:1.5s; }
+
+.wish-star.opened {
+  color:#fff;
+  filter:drop-shadow(0 0 18px #fff);
+  animation:starOpened .6s ease both;
+}
+
+.wish-star.opened::after {
+  content:"✓";
+  position:absolute;
+  right:-3px;
+  bottom:0;
+  width:19px;
+  height:19px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#f7dce8;
+  color:#684d70;
+  font: bold 11px Arial,sans-serif;
+  text-shadow:none;
+}
+
+.wish-display {
+  position:relative;
+  z-index:3;
+  min-height:125px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px 17px;
+  margin:10px auto 0;
+  max-width:390px;
+  border:1px solid rgba(255,238,255,.35);
+  border-radius:20px;
+  background:rgba(255,255,255,.10);
+  backdrop-filter:blur(8px);
+  box-shadow:0 10px 35px rgba(0,0,0,.18);
+}
+
+.wish-display-label {
+  font:10px Arial,sans-serif;
+  letter-spacing:.2em;
+  color:#f2d9ff;
+  margin-bottom:12px;
+}
+
+.wish-display-text {
+  font:normal clamp(19px,5vw,25px)/1.5 Georgia,serif;
+  color:#fff8e8;
+  text-shadow:0 0 15px rgba(255,230,255,.35);
+  animation:wishAppear .55s ease both;
+}
+
+.wish-display-hint {
+  font:11px/1.6 Arial,sans-serif;
+  color:#e6d9f7;
+}
+
+.wishes-complete {
+  display:none;
+  position:relative;
+  z-index:4;
+  padding:35px 10px 15px;
+  animation:fade 1s ease both;
+}
+
+.wishes-complete.show { display:block; }
+
+.wishes-complete h3 {
+  font:normal clamp(27px,7vw,35px) Georgia,serif;
+  margin:0 0 14px;
+  color:#fff3ce;
+  text-shadow:0 0 20px rgba(255,232,170,.8);
+}
+
+.wishes-complete p {
+  font:14px/1.8 Arial,sans-serif;
+  color:#f4eaff;
+}
+
+.wishes-home {
+  margin-top:18px;
+  color:#684d70;
+  background:linear-gradient(135deg,#fff8e8,#f7dce8);
+}
+
+.wishes-sky.flash {
+  animation:skyFlash 1.2s ease-in-out 2;
+}
+
+.wishes-sky.finished .stars-container,
+.wishes-sky.finished .wish-display,
+.wishes-sky.finished .wishes-counter,
+.wishes-sky.finished .wishes-heading,
+.wishes-sky.finished .wishes-intro {
+  animation:starsFade .9s ease forwards;
+}
+
+.wishes-sky.finished .wishes-complete {
+  display:block;
+  animation:finalGlow 1.4s ease both;
+}
+
+@keyframes skyTwinkle {
+  from { opacity:.45; }
+  to { opacity:1; }
+}
+
+@keyframes starPulse {
+  0%,100% { transform:scale(1);opacity:.85; }
+  50% { transform:scale(1.12);opacity:1; }
+}
+
+@keyframes starOpened {
+  0% { transform:scale(1); }
+  50% { transform:scale(1.5) rotate(12deg); }
+  100% { transform:scale(1.12); }
+}
+
+@keyframes wishAppear {
+  from { opacity:0;transform:translateY(12px) scale(.94); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+
+@keyframes skyFlash {
+  0%,100% { filter:brightness(1); }
+  35% { filter:brightness(2.3); }
+  55% { filter:brightness(.65); }
+  75% { filter:brightness(2); }
+}
+
+@keyframes starsFade {
+  to { opacity:0;transform:scale(.9); }
+}
+
+@keyframes finalGlow {
+  from { opacity:0;transform:scale(.85); }
+  to { opacity:1;transform:scale(1); }
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-9px); }
+}
+
 .heart {
   position:fixed;
   bottom:-30px;
@@ -473,11 +761,6 @@ button:disabled {
   to { opacity:1;transform:scale(1) translateY(0); }
 }
 
-@keyframes float {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-9px); }
-}
-
 @keyframes drift {
   to { transform:translateY(-110vh) rotate(25deg);opacity:0; }
 }
@@ -487,6 +770,10 @@ button:disabled {
   .card { padding:28px 17px; }
   .all-features { gap:8px; }
   .feature-item { min-height:82px; }
+  .wishes-sky { padding:25px 10px; }
+  .wish-star.big { width:56px;height:56px;font-size:47px; }
+  .wish-star.small { width:37px;height:37px;font-size:30px; }
+  .stars-container { gap:12px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -504,7 +791,7 @@ button:disabled {
 <div class="glow one"></div>
 <div class="glow two"></div>
 
-<main class="card">
+<main class="card" id="home">
 
   <div class="eyebrow">A little something for you</div>
 
@@ -642,14 +929,104 @@ button:disabled {
         Keep smiling, keep dreaming, and keep being you. 🤍
       </div>
 
-      <!-- This message shows the actual database save result -->
-      <div class="save-status" id="saveStatus" aria-live="polite">
-      </div>
+      <div class="save-status" id="saveStatus" aria-live="polite"></div>
 
       <button type="button" class="restart-quiz" id="restartQuizBtn">
         PLAY AGAIN ♡
       </button>
 
+      <!-- OPEN THE FOURTH SECTION -->
+      <div style="margin-top:30px;">
+        <p class="special-description">
+          And now, there's one last little place waiting for you...
+        </p>
+        <button type="button" id="openWishesBtn">
+          OUR HOPES & DREAMS ✨
+        </button>
+      </div>
+
+    </section>
+
+    <!-- =================================
+         FOURTH SECTION: STAR WISHES
+    ================================== -->
+
+    <section class="wishes-section" id="wishesSection">
+
+      <div class="eyebrow">A little universe of dreams</div>
+
+      <div class="wishes-sky" id="wishesSky">
+
+        <h2 class="wishes-heading">Our Hopes & Dreams ✨</h2>
+
+        <p class="wishes-intro">
+          Every star holds a dream.
+          Tap each one and discover a little wish for the future.
+        </p>
+
+        <div class="wishes-counter" id="wishesCounter">
+          0 OF 13 DREAMS DISCOVERED
+        </div>
+
+        <div class="stars-container" id="starsContainer">
+
+          <!-- FIVE BIG STARS -->
+          <button type="button" class="wish-star big" data-wish="0"
+            aria-label="Discover dream one">✦</button>
+          <button type="button" class="wish-star big" data-wish="1"
+            aria-label="Discover dream two">✦</button>
+          <button type="button" class="wish-star big" data-wish="2"
+            aria-label="Discover dream three">✦</button>
+          <button type="button" class="wish-star big" data-wish="3"
+            aria-label="Discover dream four">✦</button>
+          <button type="button" class="wish-star big" data-wish="4"
+            aria-label="Discover dream five">✦</button>
+
+          <!-- EIGHT SMALL STARS -->
+          <button type="button" class="wish-star small" data-wish="5"
+            aria-label="Discover dream six">✧</button>
+          <button type="button" class="wish-star small" data-wish="6"
+            aria-label="Discover dream seven">✧</button>
+          <button type="button" class="wish-star small" data-wish="7"
+            aria-label="Discover dream eight">✧</button>
+          <button type="button" class="wish-star small" data-wish="8"
+            aria-label="Discover dream nine">✧</button>
+          <button type="button" class="wish-star small" data-wish="9"
+            aria-label="Discover dream ten">✧</button>
+          <button type="button" class="wish-star small" data-wish="10"
+            aria-label="Discover dream eleven">✧</button>
+          <button type="button" class="wish-star small" data-wish="11"
+            aria-label="Discover dream twelve">✧</button>
+          <button type="button" class="wish-star small" data-wish="12"
+            aria-label="Discover dream thirteen">✧</button>
+
+        </div>
+
+        <div class="wish-display" id="wishDisplay" aria-live="polite">
+          <div class="wish-display-label">A LITTLE DREAM FOR THE FUTURE</div>
+          <div class="wish-display-hint" id="wishDisplayText">
+            Choose a shining star to reveal its wish ♡
+          </div>
+        </div>
+
+        <!-- THIS APPEARS AFTER ALL 13 STARS -->
+        <div class="wishes-complete" id="wishesComplete">
+          <div style="font-size:48px;margin-bottom:15px;">🌌</div>
+          <h3>May Every Dream Come True</h3>
+          <p>
+            May the days ahead bring beautiful beginnings,
+            answered prayers, endless happiness,
+            and a future brighter than all these stars.
+          </p>
+          <p style="font-family:Georgia,serif;font-style:italic;">
+            Keep dreaming. Your universe is waiting. 🤍
+          </p>
+          <button type="button" class="wishes-home" id="backHomeBtn">
+            BACK TO HOME ♡
+          </button>
+        </div>
+
+      </div>
     </section>
 
   </section>
@@ -713,6 +1090,16 @@ const quizBackBtn = document.getElementById('quizBackBtn');
 const quizNextBtn = document.getElementById('quizNextBtn');
 const restartQuizBtn = document.getElementById('restartQuizBtn');
 const saveStatus = document.getElementById('saveStatus');
+
+/* FOURTH SECTION ELEMENTS */
+const openWishesBtn = document.getElementById('openWishesBtn');
+const wishesSection = document.getElementById('wishesSection');
+const wishesSky = document.getElementById('wishesSky');
+const wishesCounter = document.getElementById('wishesCounter');
+const wishDisplayText = document.getElementById('wishDisplayText');
+const wishesComplete = document.getElementById('wishesComplete');
+const backHomeBtn = document.getElementById('backHomeBtn');
+const wishStars = document.querySelectorAll('.wish-star');
 
 
 /* =====================================
@@ -1051,7 +1438,6 @@ function showQuestion() {
 
 async function saveAnswersToSupabase() {
 
-  // Each answer becomes one row in the "answer" table.
   const rows = questions.map((question, index) => ({
     visitor_name: "Menna",
     question: question.title,
@@ -1172,7 +1558,6 @@ async function showQuizResult() {
     block:'center'
   });
 
-  // Save the ten answers after the quiz is completed.
   await saveAnswersToSupabase();
 
 }
@@ -1197,6 +1582,148 @@ restartQuizBtn.addEventListener('click', () => {
   quizSection.scrollIntoView({
     behavior:'smooth',
     block:'center'
+  });
+
+});
+
+
+/* =====================================
+   FOURTH SECTION: THE 13 DREAMS
+===================================== */
+
+/*
+  The first five wishes belong to the BIG stars.
+  The remaining eight wishes belong to the SMALL stars.
+*/
+
+const dreams = [
+  // BIG STARS
+  "Performing Hajj at the Holy House of Allah.",
+  "Earning a Master's Degree.",
+  "Earning a PhD in Biotechnology.",
+  "Building a Happy and Successful Marriage.",
+  "Excelling in Life and Growing Closer to Allah.",
+
+  // SMALL STARS
+  "Traveling and Exploring the World.",
+  "Achieving Financial Stability.",
+  "Making a Positive Difference in the World.",
+  "Living a Life Full of Peace and Happiness.",
+  "Creating Beautiful Memories.",
+  "Learning Something New Every Day.",
+  "Having a Loving and Happy Family.",
+  "Achieving Every Dream, One Step at a Time."
+];
+
+const discoveredDreams = new Set();
+let wishesFinished = false;
+
+
+/* OPEN THE STAR PAGE */
+
+openWishesBtn.addEventListener('click', () => {
+
+  wishesSection.classList.add('show');
+
+  setTimeout(() => {
+    wishesSection.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }, 150);
+
+});
+
+
+/* CLICK ANY STAR TO REVEAL ITS DREAM */
+
+wishStars.forEach((star) => {
+
+  star.addEventListener('click', () => {
+
+    if (wishesFinished) return;
+
+    const dreamIndex = Number(star.dataset.wish);
+    const dream = dreams[dreamIndex];
+
+    // Show the selected wish.
+    wishDisplayText.className = 'wish-display-text';
+    wishDisplayText.textContent = dream;
+
+    // Restart the reveal animation.
+    void wishDisplayText.offsetWidth;
+    wishDisplayText.style.animation = 'wishAppear .55s ease both';
+
+    // Mark this star as discovered.
+    if (!discoveredDreams.has(dreamIndex)) {
+      discoveredDreams.add(dreamIndex);
+      star.classList.add('opened');
+
+      wishesCounter.textContent =
+        discoveredDreams.size + ' OF 13 DREAMS DISCOVERED';
+
+      createHearts(3);
+    }
+
+    // All thirteen stars have now been discovered.
+    if (discoveredDreams.size === dreams.length) {
+      finishTheUniverse();
+    }
+
+  });
+
+});
+
+
+/* =====================================
+   THE FINAL STAR ANIMATION
+===================================== */
+
+function finishTheUniverse() {
+
+  if (wishesFinished) return;
+
+  wishesFinished = true;
+
+  // Give the last wish a moment to be seen.
+  setTimeout(() => {
+
+    wishesSky.classList.add('flash');
+
+    createHearts(45);
+
+    // After the flashes, fade the stars and reveal the ending.
+    setTimeout(() => {
+
+      wishesSky.classList.add('finished');
+
+      wishesCounter.textContent = 'ALL 13 DREAMS DISCOVERED ✨';
+
+      wishesComplete.classList.add('show');
+
+      setTimeout(() => {
+        wishesComplete.scrollIntoView({
+          behavior:'smooth',
+          block:'center'
+        });
+      }, 500);
+
+    }, 2200);
+
+  }, 900);
+
+}
+
+
+/* =====================================
+   BACK TO HOME
+===================================== */
+
+backHomeBtn.addEventListener('click', () => {
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
   });
 
 });
