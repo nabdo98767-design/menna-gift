@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -290,10 +290,162 @@ button:disabled {
   margin-top:25px;
   font:normal clamp(20px,5vw,27px) Georgia,serif;
   line-height:1.5;
-  animation:fade 1s ease both;
 }
 
 .final-message.show { display:block; }
+
+/* QUIZ SECTION */
+
+.quiz-section {
+  display:none;
+  margin-top:35px;
+  padding-top:28px;
+  border-top:1px solid rgba(255,255,255,.3);
+  animation:fade .7s ease both;
+}
+
+.quiz-section.show { display:block; }
+
+.quiz-heading {
+  font:normal clamp(27px,7vw,36px) Georgia,serif;
+  margin:0 0 9px;
+}
+
+.quiz-description {
+  font:14px/1.7 Arial,sans-serif;
+  color:#fff2fa;
+  margin:0 auto 24px;
+}
+
+.quiz-progress-area {
+  max-width:340px;
+  margin:0 auto 25px;
+}
+
+.quiz-progress-text {
+  display:flex;
+  justify-content:space-between;
+  font:11px Arial,sans-serif;
+  letter-spacing:.1em;
+  margin-bottom:9px;
+}
+
+.quiz-progress-track {
+  height:6px;
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(255,255,255,.22);
+}
+
+.quiz-progress-fill {
+  height:100%;
+  width:10%;
+  background:#fff4fa;
+  border-radius:20px;
+  transition:width .35s ease;
+}
+
+.quiz-question-number {
+  font:11px Arial,sans-serif;
+  letter-spacing:.2em;
+  opacity:.8;
+  margin-bottom:12px;
+}
+
+.quiz-question-title {
+  font:normal clamp(21px,5.5vw,26px)/1.45 Georgia,serif;
+  margin:0 0 22px;
+}
+
+.quiz-answers {
+  display:grid;
+  gap:11px;
+}
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  min-height:52px;
+  padding:14px 17px;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:15px;
+  background:rgba(255,255,255,.13);
+  color:#fff;
+  box-shadow:none;
+  font:14px/1.5 Arial,sans-serif;
+  letter-spacing:0;
+  transition:background .2s,border .2s;
+}
+
+.quiz-option:hover {
+  background:rgba(255,255,255,.24);
+  box-shadow:none;
+}
+
+.quiz-option.selected {
+  background:#fff5fb;
+  color:#76577d;
+  border:2px solid #ffe0ef;
+  font-weight:bold;
+}
+
+.quiz-navigation {
+  display:flex;
+  gap:12px;
+  margin-top:24px;
+}
+
+.quiz-navigation button { flex:1; }
+
+.quiz-back {
+  color:#fff;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:none;
+}
+
+.quiz-finish {
+  display:none;
+  margin-top:28px;
+  animation:fade .8s ease both;
+}
+
+.quiz-finish.show { display:block; }
+
+.quiz-finish-icon {
+  font-size:58px;
+  margin-bottom:15px;
+}
+
+.quiz-finish h2 {
+  font:normal 31px Georgia,serif;
+  margin:0 0 14px;
+}
+
+.quiz-finish p {
+  font:15px/1.8 Arial,sans-serif;
+  color:#fff4fa;
+}
+
+.quiz-finish-note {
+  margin-top:20px;
+  padding:20px 16px;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:18px;
+  background:rgba(255,255,255,.13);
+  font:14px/1.8 Arial,sans-serif;
+}
+
+.save-status {
+  min-height:24px;
+  margin-top:18px;
+  font:13px/1.6 Arial,sans-serif;
+  color:#fff4fa;
+}
+
+.restart-quiz { margin-top:22px; }
 
 .heart {
   position:fixed;
@@ -354,8 +506,6 @@ button:disabled {
 
 <main class="card">
 
-  <!-- WELCOME SCREEN -->
-
   <div class="eyebrow">A little something for you</div>
 
   <h1>Hey, Menna <span class="sparkle">✦</span></h1>
@@ -374,16 +524,12 @@ button:disabled {
     OPEN YOUR SURPRISE ♡
   </button>
 
-  <!-- BIRTHDAY MESSAGE -->
-
   <section class="message" id="message" aria-live="polite">
     <strong>Happy Birthday! 🤍</strong>
     Wishing you a year filled with happiness, beautiful moments,
     success, and everything your heart hopes for.
     <div class="signature">Keep shining ✨</div>
   </section>
-
-  <!-- SPECIAL THINGS INTRO -->
 
   <section class="special-section" id="specialSection">
 
@@ -407,14 +553,8 @@ button:disabled {
     </div>
 
     <div class="feature-card" id="featureCard">
-      <div class="feature-number" id="featureNumber">
-        READY?
-      </div>
-
-      <div class="feature-name" id="featureName">
-        Discover Something ♡
-      </div>
-
+      <div class="feature-number" id="featureNumber">READY?</div>
+      <div class="feature-name" id="featureName">Discover Something ♡</div>
       <div class="feature-emoji" id="featureEmoji">💜</div>
     </div>
 
@@ -426,14 +566,91 @@ button:disabled {
       TAP TO DISCOVER THE NEXT ONE
     </div>
 
-    <!-- ALL TEN FEATURES -->
-
     <div class="all-features" id="allFeatures"></div>
 
     <div class="final-message" id="finalMessage">
       YOU ARE ALL OF THESE AND SO MUCH MORE ♡
       <div class="signature">Never stop being you ✨</div>
     </div>
+
+    <div id="quizStartArea" style="display:none;margin-top:28px;">
+      <p class="special-description">
+        And now, a few fun questions just for you...
+      </p>
+      <button type="button" id="startQuizBtn">
+        LET'S PLAY A LITTLE GAME ♡
+      </button>
+    </div>
+
+    <section class="quiz-section" id="quizSection">
+
+      <div class="eyebrow">A little game for you</div>
+
+      <h2 class="quiz-heading">Just for Fun! ♡</h2>
+
+      <p class="quiz-description">
+        Ten little questions, just to make you smile.
+      </p>
+
+      <div class="quiz-progress-area">
+        <div class="quiz-progress-text">
+          <span id="quizCounter">QUESTION 1 OF 10</span>
+          <span id="quizPercent">10%</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+      </div>
+
+      <div id="quizQuestionArea">
+        <div class="quiz-question-number" id="quizQuestionNumber">
+          QUESTION 01
+        </div>
+        <h3 class="quiz-question-title" id="quizQuestionTitle"></h3>
+        <div class="quiz-answers" id="quizAnswers"></div>
+      </div>
+
+      <div class="quiz-navigation">
+        <button type="button" class="quiz-back" id="quizBackBtn">
+          ← BACK
+        </button>
+        <button type="button" id="quizNextBtn">
+          NEXT →
+        </button>
+      </div>
+
+    </section>
+
+    <section class="quiz-finish" id="quizFinish">
+
+      <div class="quiz-finish-icon">💗</div>
+
+      <h2>That Was Lovely!</h2>
+
+      <p>
+        Thank you for playing along!
+        I hope these little questions brought a smile to your face.
+      </p>
+
+      <div class="quiz-finish-note">
+        Always remember that you are special,
+        your dreams matter, and you deserve
+        all the beautiful things life has to offer.
+
+        <br><br>
+
+        Keep smiling, keep dreaming, and keep being you. 🤍
+      </div>
+
+      <!-- This message shows the actual database save result -->
+      <div class="save-status" id="saveStatus" aria-live="polite">
+      </div>
+
+      <button type="button" class="restart-quiz" id="restartQuizBtn">
+        PLAY AGAIN ♡
+      </button>
+
+    </section>
 
   </section>
 
@@ -443,7 +660,28 @@ button:disabled {
 
 </main>
 
-<script>
+<!-- SUPABASE CONNECTION AND WEBSITE SCRIPT -->
+<script type="module">
+
+/* =====================================
+   SUPABASE CONNECTION
+===================================== */
+
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+const SUPABASE_URL = "https://jjsbztzmrswotwwrufsv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Orf0SPjloRSJQWo5tfaFnw_-YoK4A_t";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
 const button = document.getElementById('surpriseBtn');
 const message = document.getElementById('message');
 const specialSection = document.getElementById('specialSection');
@@ -458,6 +696,28 @@ const progressCount = document.getElementById('progressCount');
 const progressFill = document.getElementById('progressFill');
 const allFeatures = document.getElementById('allFeatures');
 const finalMessage = document.getElementById('finalMessage');
+
+const quizStartArea = document.getElementById('quizStartArea');
+const startQuizBtn = document.getElementById('startQuizBtn');
+const quizSection = document.getElementById('quizSection');
+const quizFinish = document.getElementById('quizFinish');
+
+const quizCounter = document.getElementById('quizCounter');
+const quizPercent = document.getElementById('quizPercent');
+const quizProgressFill = document.getElementById('quizProgressFill');
+const quizQuestionNumber = document.getElementById('quizQuestionNumber');
+const quizQuestionTitle = document.getElementById('quizQuestionTitle');
+const quizAnswers = document.getElementById('quizAnswers');
+
+const quizBackBtn = document.getElementById('quizBackBtn');
+const quizNextBtn = document.getElementById('quizNextBtn');
+const restartQuizBtn = document.getElementById('restartQuizBtn');
+const saveStatus = document.getElementById('saveStatus');
+
+
+/* =====================================
+   SPECIAL THINGS
+===================================== */
 
 const features = [
   { name:"Beautiful", emoji:"🌸" },
@@ -474,12 +734,118 @@ const features = [
 
 let currentFeature = 0;
 
+
+/* =====================================
+   QUIZ QUESTIONS
+===================================== */
+
+const questions = [
+  {
+    title:"If you could have one superpower, what would you choose?",
+    answers:[
+      "Reading minds 🧠",
+      "Teleportation ✨",
+      "Making everyone smile 😊",
+      "Pausing time ⏳"
+    ]
+  },
+  {
+    title:"What's your reaction when someone surprises you?",
+    answers:[
+      "I scream! 😂",
+      "I smile and pretend I'm not surprised.",
+      "I get shy. 🙈",
+      'I immediately ask, "What\'s the occasion?"'
+    ]
+  },
+  {
+    title:"Choose your perfect kind of day:",
+    answers:[
+      "A day full of adventures 🌍",
+      "A peaceful day at home ☕",
+      "A day with my favorite people 💗",
+      "A day achieving something amazing 🏆"
+    ]
+  },
+  {
+    title:"If your life were a movie, what would its title be?",
+    answers:[
+      "The Girl Who Never Gives Up",
+      "Too Many Dreams, Not Enough Hours",
+      "Oops! I Did It Again 😂",
+      "A Beautiful Journey"
+    ]
+  },
+  {
+    title:"What's most likely to make you laugh?",
+    answers:[
+      "Silly jokes 🤣",
+      "Unexpected situations",
+      "Funny people",
+      "Absolutely nothing… until I start laughing!"
+    ]
+  },
+  {
+    title:"If you found a magic door, where would you want it to lead?",
+    answers:[
+      "A world full of flowers 🌸",
+      "A beautiful beach 🏖️",
+      "A place full of adventures",
+      "Somewhere peaceful, with no worries"
+    ]
+  },
+  {
+    title:"What's your secret talent?",
+    answers:[
+      "Overthinking everything 😂",
+      "Making people feel comfortable",
+      "Turning small things into big achievements",
+      "Being cute without trying"
+    ]
+  },
+  {
+    title:"When you have a difficult day, what helps you most?",
+    answers:[
+      "Talking to someone I love",
+      "Having some quiet time",
+      "Eating something delicious 🍫",
+      "Reminding myself that tomorrow is a new day"
+    ]
+  },
+  {
+    title:"Pick one thing you'd love to receive as a gift:",
+    answers:[
+      "A surprise trip ✈️",
+      "A handwritten letter 💌",
+      "Something I really wanted",
+      "A box full of little surprises 🎁"
+    ]
+  },
+  {
+    title:"One word that describes your dreams:",
+    answers:[
+      "Big ✨",
+      "Beautiful 🌷",
+      "Endless 💫",
+      "Unstoppable 🚀"
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let selectedAnswers = new Array(questions.length).fill(null);
+
+
+/* =====================================
+   HEARTS ANIMATION
+===================================== */
+
 function createHearts(amount = 24) {
   for (let i = 0; i < amount; i++) {
     setTimeout(() => {
       const heart = document.createElement('span');
-      heart.className = 'heart';
 
+      heart.className = 'heart';
       heart.textContent =
         ['♡','♥','✦','✨'][Math.floor(Math.random() * 4)];
 
@@ -494,7 +860,10 @@ function createHearts(amount = 24) {
   }
 }
 
-// OPEN BIRTHDAY MESSAGE
+
+/* =====================================
+   OPEN BIRTHDAY MESSAGE
+===================================== */
 
 button.addEventListener('click', () => {
   message.classList.add('show');
@@ -514,10 +883,12 @@ button.addEventListener('click', () => {
   }, 400);
 });
 
-// REVEAL ONE FEATURE PER CLICK
+
+/* =====================================
+   REVEAL ONE FEATURE PER CLICK
+===================================== */
 
 nextButton.addEventListener('click', () => {
-
   if (currentFeature >= features.length) return;
 
   const feature = features[currentFeature];
@@ -530,7 +901,6 @@ nextButton.addEventListener('click', () => {
   featureName.textContent = feature.name;
   featureEmoji.textContent = feature.emoji;
 
-  // Restart the reveal animation
   featureName.style.animation = 'none';
   void featureName.offsetWidth;
   featureName.style.animation = 'featureReveal .65s ease both';
@@ -548,17 +918,16 @@ nextButton.addEventListener('click', () => {
     nextButton.textContent = 'SEE THEM ALL ♡';
     featureHint.textContent = 'ONE MORE LITTLE SURPRISE';
   }
-
-  if (currentFeature === features.length) {
-    nextButton.disabled = false;
-  }
 });
 
-// SHOW ALL TEN FEATURES
+
+/* =====================================
+   SHOW ALL TEN FEATURES
+===================================== */
 
 nextButton.addEventListener('click', () => {
-
   if (currentFeature !== features.length) return;
+  if (allFeatures.classList.contains('show')) return;
 
   allFeatures.innerHTML = '';
 
@@ -590,6 +959,8 @@ nextButton.addEventListener('click', () => {
   featureName.textContent = 'Simply Wonderful';
   featureEmoji.textContent = '💖';
 
+  quizStartArea.style.display = 'block';
+
   createHearts(35);
 
   setTimeout(() => {
@@ -600,7 +971,238 @@ nextButton.addEventListener('click', () => {
   }, 300);
 });
 
+
+/* =====================================
+   START QUIZ
+===================================== */
+
+startQuizBtn.addEventListener('click', () => {
+  quizStartArea.style.display = 'none';
+
+  quizSection.classList.add('show');
+
+  currentQuestion = 0;
+
+  showQuestion();
+
+  setTimeout(() => {
+    quizSection.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  }, 150);
+});
+
+
+/* =====================================
+   DISPLAY QUIZ QUESTION
+===================================== */
+
+function showQuestion() {
+  const question = questions[currentQuestion];
+
+  const number = currentQuestion + 1;
+  const percentage = number * 10;
+
+  quizCounter.textContent =
+    'QUESTION ' + number + ' OF ' + questions.length;
+
+  quizPercent.textContent = percentage + '%';
+  quizProgressFill.style.width = percentage + '%';
+
+  quizQuestionNumber.textContent =
+    'QUESTION ' + String(number).padStart(2,'0');
+
+  quizQuestionTitle.textContent = question.title;
+
+  quizAnswers.innerHTML = '';
+
+  question.answers.forEach((answer,index) => {
+    const option = document.createElement('button');
+
+    option.type = 'button';
+    option.className = 'quiz-option';
+    option.textContent = answer;
+
+    if (selectedAnswers[currentQuestion] === index) {
+      option.classList.add('selected');
+    }
+
+    option.addEventListener('click', () => {
+      selectedAnswers[currentQuestion] = index;
+      showQuestion();
+    });
+
+    quizAnswers.appendChild(option);
+  });
+
+  quizBackBtn.disabled = currentQuestion === 0;
+
+  quizNextBtn.textContent =
+    currentQuestion === questions.length - 1
+      ? 'FINISH ♡'
+      : 'NEXT →';
+}
+
+
+/* =====================================
+   SAVE ANSWERS TO SUPABASE
+===================================== */
+
+async function saveAnswersToSupabase() {
+
+  // Each answer becomes one row in the "answer" table.
+  const rows = questions.map((question, index) => ({
+    visitor_name: "Menna",
+    question: question.title,
+    selected_answer: question.answers[selectedAnswers[index]]
+  }));
+
+  saveStatus.textContent = "Saving your answers... ♡";
+  saveStatus.style.color = "#fff4fa";
+
+  quizNextBtn.disabled = true;
+  restartQuizBtn.disabled = true;
+
+  try {
+
+    const { error } = await supabase
+      .from("answer")
+      .insert(rows);
+
+    if (error) {
+      throw error;
+    }
+
+    saveStatus.textContent =
+      "Your answers have been saved successfully! Thank you, Menna. 🤍";
+
+    saveStatus.style.color = "#e5ffdf";
+
+  } catch (error) {
+
+    console.error("Supabase save error:", error);
+
+    saveStatus.textContent =
+      "We couldn't save your answers. Please try again later. 🤍";
+
+    saveStatus.style.color = "#ffe0e8";
+
+    const retryButton = document.createElement('button');
+
+    retryButton.type = 'button';
+    retryButton.textContent = 'TRY SAVING AGAIN';
+    retryButton.style.marginTop = '12px';
+
+    retryButton.addEventListener('click', async () => {
+      retryButton.remove();
+      await saveAnswersToSupabase();
+    });
+
+    saveStatus.appendChild(document.createElement('br'));
+    saveStatus.appendChild(retryButton);
+
+  } finally {
+
+    quizNextBtn.disabled = false;
+    restartQuizBtn.disabled = false;
+
+  }
+}
+
+
+/* =====================================
+   NEXT QUESTION / FINISH QUIZ
+===================================== */
+
+quizNextBtn.addEventListener('click', async () => {
+
+  if (selectedAnswers[currentQuestion] === null) {
+    alert('Please choose an answer first ♡');
+    return;
+  }
+
+  if (currentQuestion < questions.length - 1) {
+
+    currentQuestion++;
+
+    showQuestion();
+
+    quizSection.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+
+  } else {
+
+    await showQuizResult();
+
+  }
+
+});
+
+
+/* =====================================
+   PREVIOUS QUESTION
+===================================== */
+
+quizBackBtn.addEventListener('click', () => {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    showQuestion();
+  }
+});
+
+
+/* =====================================
+   FINAL QUIZ SCREEN
+===================================== */
+
+async function showQuizResult() {
+
+  quizSection.classList.remove('show');
+  quizFinish.classList.add('show');
+
+  saveStatus.textContent = "Saving your answers... ♡";
+
+  createHearts(35);
+
+  quizFinish.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+  // Save the ten answers after the quiz is completed.
+  await saveAnswersToSupabase();
+
+}
+
+
+/* =====================================
+   PLAY AGAIN
+===================================== */
+
+restartQuizBtn.addEventListener('click', () => {
+
+  currentQuestion = 0;
+  selectedAnswers = new Array(questions.length).fill(null);
+
+  quizFinish.classList.remove('show');
+  quizSection.classList.add('show');
+
+  saveStatus.textContent = '';
+
+  showQuestion();
+
+  quizSection.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+});
+
 </script>
 
 </body>
 </html>
+```
