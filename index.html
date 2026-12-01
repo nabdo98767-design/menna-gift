@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +15,6 @@
 }
 
 * { box-sizing:border-box; }
-
 body {
   margin:0;
   min-height:100vh;
@@ -29,7 +27,6 @@ body {
   padding:24px;
   transition:background 1s ease;
 }
-
 body.color-1 { background:linear-gradient(145deg,#a17da2,#87648d,#71557c); }
 body.color-2 { background:linear-gradient(145deg,#d18cae,#a66e9d,#765b91); }
 body.color-3 { background:linear-gradient(145deg,#bd91c7,#9976ad,#705d91); }
@@ -40,7 +37,6 @@ body.color-7 { background:linear-gradient(145deg,#b68bb2,#986c9e,#725b89); }
 body.color-8 { background:linear-gradient(145deg,#d69fcb,#a87bb2,#79638e); }
 body.color-9 { background:linear-gradient(145deg,#c5a0d0,#9b7bae,#735d91); }
 body.color-10 { background:linear-gradient(145deg,#e6a9c7,#c184b4,#886a9d); }
-
 .glow {
   position:fixed;
   width:280px;
@@ -53,7 +49,6 @@ body.color-10 { background:linear-gradient(145deg,#e6a9c7,#c184b4,#886a9d); }
 
 .glow.one { background:#ffd9e8;top:-90px;left:-80px; }
 .glow.two { background:#e7c6ff;bottom:-100px;right:-70px; }
-
 .card {
   width:min(100%,560px);
   position:relative;
@@ -73,7 +68,6 @@ body.color-10 { background:linear-gradient(145deg,#e6a9c7,#c184b4,#886a9d); }
   font:600 11px Arial,sans-serif;
   opacity:.85;
 }
-
 h1 {
   font-size:clamp(38px,9vw,58px);
   line-height:1.05;
@@ -95,7 +89,6 @@ h1 {
   filter:drop-shadow(0 9px 12px rgba(56,25,59,.2));
   animation:float 3s ease-in-out infinite;
 }
-
 button {
   border:0;
   border-radius:999px;
@@ -121,7 +114,6 @@ button:disabled {
   cursor:default;
   transform:none;
 }
-
 .message {
   display:none;
   margin-top:26px;
@@ -147,7 +139,6 @@ button:disabled {
   font:italic 15px Georgia,serif;
   color:#956e98;
 }
-
 .footer {
   margin-top:27px;
   font:11px Arial,sans-serif;
@@ -180,7 +171,6 @@ button:disabled {
   margin:20px auto;
   max-width:340px;
 }
-
 .progress-text {
   display:flex;
   justify-content:space-between;
@@ -205,7 +195,6 @@ button:disabled {
   border-radius:20px;
   transition:width .5s ease;
 }
-
 .feature-card {
   min-height:190px;
   border:1px solid rgba(255,255,255,.45);
@@ -227,7 +216,6 @@ button:disabled {
   opacity:.8;
   margin-bottom:15px;
 }
-
 .feature-name {
   font:normal clamp(30px,8vw,44px) Georgia,serif;
   text-shadow:0 4px 15px rgba(70,35,75,.15);
@@ -253,7 +241,6 @@ button:disabled {
 }
 
 /* FINAL GRID */
-
 .all-features {
   display:none;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -277,7 +264,6 @@ button:disabled {
   background:rgba(255,255,255,.16);
   animation:rise .55s ease both;
 }
-
 .feature-item span:first-child { font-size:22px; }
 
 .feature-item span:last-child {
@@ -303,7 +289,6 @@ button:disabled {
   border-top:1px solid rgba(255,255,255,.3);
   animation:fade .7s ease both;
 }
-
 .quiz-section.show { display:block; }
 
 .quiz-heading {
@@ -329,7 +314,6 @@ button:disabled {
   letter-spacing:.1em;
   margin-bottom:9px;
 }
-
 .quiz-progress-track {
   height:6px;
   width:100%;
@@ -357,7 +341,6 @@ button:disabled {
   font:normal clamp(21px,5.5vw,26px)/1.45 Georgia,serif;
   margin:0 0 22px;
 }
-
 .quiz-answers {
   display:grid;
   gap:11px;
@@ -383,7 +366,6 @@ button:disabled {
   background:rgba(255,255,255,.24);
   box-shadow:none;
 }
-
 .quiz-option.selected {
   background:#fff5fb;
   color:#76577d;
@@ -413,7 +395,6 @@ button:disabled {
 }
 
 .quiz-finish.show { display:block; }
-
 .quiz-finish-icon {
   font-size:58px;
   margin-bottom:15px;
@@ -444,7 +425,6 @@ button:disabled {
   font:13px/1.6 Arial,sans-serif;
   color:#fff4fa;
 }
-
 .restart-quiz { margin-top:22px; }
 
 /* =====================================
@@ -460,7 +440,6 @@ button:disabled {
 }
 
 .wishes-section.show { display:block; }
-
 .wishes-sky {
   position:relative;
   overflow:hidden;
@@ -476,7 +455,6 @@ button:disabled {
   box-shadow:0 20px 55px rgba(20,10,40,.35);
   isolation:isolate;
 }
-
 .wishes-sky::before,
 .wishes-sky::after {
   content:"";
@@ -485,7 +463,6 @@ button:disabled {
   pointer-events:none;
   z-index:-1;
 }
-
 .wishes-sky::before {
   background-image:
     radial-gradient(2px 2px at 10% 15%,#fff 50%,transparent 100%),
@@ -500,7 +477,6 @@ button:disabled {
   opacity:.9;
   animation:skyTwinkle 4s ease-in-out infinite alternate;
 }
-
 .wishes-sky::after {
   background:radial-gradient(ellipse at center,transparent 30%,rgba(8,5,25,.35) 100%);
 }
@@ -521,7 +497,6 @@ button:disabled {
   font:13px/1.7 Arial,sans-serif;
   color:#e9dcff;
 }
-
 .wishes-counter {
   position:relative;
   z-index:2;
@@ -543,7 +518,6 @@ button:disabled {
   margin:0 auto;
   padding:12px 3px 25px;
 }
-
 .wish-star {
   position:relative;
   display:grid;
@@ -567,7 +541,6 @@ button:disabled {
   transform:scale(1.25) rotate(8deg);
   box-shadow:none;
 }
-
 .wish-star.big {
   width:65px;
   height:65px;
@@ -594,7 +567,6 @@ button:disabled {
   filter:drop-shadow(0 0 18px #fff);
   animation:starOpened .6s ease both;
 }
-
 .wish-star.opened::after {
   content:"✓";
   position:absolute;
@@ -610,7 +582,6 @@ button:disabled {
   font: bold 11px Arial,sans-serif;
   text-shadow:none;
 }
-
 .wish-display {
   position:relative;
   z-index:3;
@@ -635,7 +606,6 @@ button:disabled {
   color:#f2d9ff;
   margin-bottom:12px;
 }
-
 .wish-display-text {
   font:normal clamp(19px,5vw,25px)/1.5 Georgia,serif;
   color:#fff8e8;
@@ -657,7 +627,6 @@ button:disabled {
 }
 
 .wishes-complete.show { display:block; }
-
 .wishes-complete h3 {
   font:normal clamp(27px,7vw,35px) Georgia,serif;
   margin:0 0 14px;
@@ -679,7 +648,6 @@ button:disabled {
 .wishes-sky.flash {
   animation:skyFlash 1.2s ease-in-out 2;
 }
-
 .wishes-sky.finished .stars-container,
 .wishes-sky.finished .wish-display,
 .wishes-sky.finished .wishes-counter,
@@ -697,7 +665,6 @@ button:disabled {
   from { opacity:.45; }
   to { opacity:1; }
 }
-
 @keyframes starPulse {
   0%,100% { transform:scale(1);opacity:.85; }
   50% { transform:scale(1.12);opacity:1; }
@@ -713,7 +680,6 @@ button:disabled {
   from { opacity:0;transform:translateY(12px) scale(.94); }
   to { opacity:1;transform:translateY(0) scale(1); }
 }
-
 @keyframes skyFlash {
   0%,100% { filter:brightness(1); }
   35% { filter:brightness(2.3); }
@@ -734,7 +700,6 @@ button:disabled {
   0%,100% { transform:translateY(0); }
   50% { transform:translateY(-9px); }
 }
-
 .heart {
   position:fixed;
   bottom:-30px;
@@ -755,7 +720,6 @@ button:disabled {
   from { opacity:0;transform:translateY(8px); }
   to { opacity:1;transform:translateY(0); }
 }
-
 @keyframes featureReveal {
   from { opacity:0;transform:scale(.75) translateY(15px); }
   to { opacity:1;transform:scale(1) translateY(0); }
@@ -763,6 +727,271 @@ button:disabled {
 
 @keyframes drift {
   to { transform:translateY(-110vh) rotate(25deg);opacity:0; }
+}
+
+/* =====================================
+   NEW SECTION: SPIN THE WHEEL
+===================================== */
+
+.new-game-section {
+  display:none;
+  margin-top:35px;
+  padding-top:30px;
+  border-top:1px solid rgba(255,255,255,.3);
+  animation:fade .8s ease both;
+}
+
+.new-game-section.show { display:block; }
+
+.game-heading {
+  font:normal clamp(27px,7vw,36px) Georgia,serif;
+  margin:0 0 12px;
+}
+
+.game-description {
+  font:14px/1.7 Arial,sans-serif;
+  color:#fff2fa;
+  margin:0 auto 24px;
+}
+
+.wheel-wrap {
+  width:min(100%,330px);
+  margin:25px auto;
+  position:relative;
+  padding-top:12px;
+}
+
+.wheel-pointer {
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:3;
+  font-size:35px;
+  color:#fff4d6;
+  text-shadow:0 3px 12px rgba(0,0,0,.3);
+}
+
+.wheel {
+  width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:8px solid rgba(255,255,255,.8);
+  background:conic-gradient(
+    #f7c8df 0deg 90deg,
+    #bda4e8 90deg 180deg,
+    #f5d6a8 180deg 270deg,
+    #d5b5e8 270deg 360deg
+  );
+  box-shadow:0 12px 35px rgba(40,15,50,.3);
+  position:relative;
+  overflow:hidden;
+  transition:transform 4s cubic-bezier(.12,.75,.15,1);
+}
+
+.wheel-label {
+  position:absolute;
+  width:50%;
+  height:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#684d70;
+  font:700 12px Arial,sans-serif;
+  text-align:center;
+  padding:15px;
+  line-height:1.4;
+}
+
+.wheel-label:nth-child(1) { top:0;left:0; }
+.wheel-label:nth-child(2) { top:0;right:0; }
+.wheel-label:nth-child(3) { bottom:0;right:0; }
+.wheel-label:nth-child(4) { bottom:0;left:0; }
+
+.wheel-center {
+  position:absolute;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:#fff8fc;
+  border:5px solid #9c77a3;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+  box-shadow:0 3px 12px rgba(0,0,0,.2);
+}
+
+.wheel-question-box {
+  display:none;
+  margin-top:25px;
+  padding:22px 17px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:20px;
+  background:rgba(255,255,255,.13);
+  animation:fade .5s ease both;
+}
+
+.wheel-question-box.show { display:block; }
+
+.wheel-question {
+  font:normal 21px/1.5 Georgia,serif;
+  margin:0 0 17px;
+}
+
+.wheel-answer {
+  width:100%;
+  min-height:110px;
+  resize:vertical;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:14px;
+  padding:14px;
+  background:rgba(255,255,255,.92);
+  color:#684d70;
+  font:14px/1.6 Arial,sans-serif;
+  outline:none;
+}
+
+.wheel-status {
+  min-height:25px;
+  margin-top:13px;
+  font:13px/1.6 Arial,sans-serif;
+}
+
+.wheel-complete {
+  display:none;
+  margin-top:25px;
+  padding:24px 15px;
+  border-radius:20px;
+  background:rgba(255,255,255,.15);
+  animation:fade .7s ease both;
+}
+
+.wheel-complete.show { display:block; }
+
+/* =====================================
+   NEW SECTION: BIRTHDAY PUZZLE
+===================================== */
+
+.puzzle-section {
+  display:none;
+  margin-top:35px;
+  padding-top:30px;
+  border-top:1px solid rgba(255,255,255,.3);
+  animation:fade .8s ease both;
+}
+
+.puzzle-section.show { display:block; }
+
+.puzzle-art {
+  width:100%;
+  max-width:390px;
+  aspect-ratio:1;
+  margin:20px auto;
+  border-radius:20px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#ffe5f0,#e8d8ff);
+  box-shadow:0 12px 35px rgba(40,15,50,.25);
+  position:relative;
+}
+
+.puzzle-board {
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:3px;
+  padding:5px;
+  background:rgba(255,255,255,.5);
+}
+
+.puzzle-slot {
+  position:relative;
+  border:1px dashed rgba(104,77,112,.35);
+  border-radius:5px;
+  background:rgba(255,255,255,.25);
+  overflow:hidden;
+}
+
+.puzzle-slot.correct {
+  border:1px solid rgba(255,255,255,.7);
+}
+
+.puzzle-tray {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:18px auto;
+  max-width:390px;
+}
+
+.puzzle-piece {
+  aspect-ratio:1;
+  width:100%;
+  border:2px solid rgba(255,255,255,.8);
+  border-radius:9px;
+  box-shadow:0 5px 14px rgba(40,15,50,.2);
+  background-repeat:no-repeat;
+  background-size:300% 300%;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:transform .15s,opacity .15s;
+}
+
+.puzzle-piece:active {
+  cursor:grabbing;
+  transform:scale(1.04);
+}
+
+.puzzle-piece.dragging {
+  position:fixed;
+  z-index:1000;
+  width:100px;
+  height:100px;
+  pointer-events:none;
+  opacity:.95;
+  transform:scale(1.08);
+}
+
+.puzzle-piece.placed {
+  cursor:default;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+
+.puzzle-progress {
+  font:12px Arial,sans-serif;
+  letter-spacing:.12em;
+  margin:15px 0;
+}
+
+.puzzle-finish {
+  display:none;
+  padding:25px 15px;
+  margin-top:20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.16);
+  animation:fade .8s ease both;
+}
+
+.puzzle-finish.show { display:block; }
+
+.puzzle-finish h3 {
+  font:normal 27px Georgia,serif;
+  margin:0 0 12px;
+}
+
+.puzzle-finish p {
+  font:14px/1.8 Arial,sans-serif;
+  color:#fff4fa;
+}
+
+.puzzle-home {
+  margin-top:15px;
 }
 
 @media(max-width:380px) {
@@ -774,6 +1003,9 @@ button:disabled {
   .wish-star.big { width:56px;height:56px;font-size:47px; }
   .wish-star.small { width:37px;height:37px;font-size:30px; }
   .stars-container { gap:12px; }
+  .wheel-wrap { width:260px; }
+  .wheel-label { font-size:10px;padding:9px; }
+  .puzzle-tray { gap:6px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -796,7 +1028,6 @@ button:disabled {
   <div class="eyebrow">A little something for you</div>
 
   <h1>Hey, Menna <span class="sparkle">✦</span></h1>
-
   <p class="subtitle">
     Some days are special… and some people make the day even more beautiful.
   </p>
@@ -810,7 +1041,6 @@ button:disabled {
   <button id="surpriseBtn" type="button">
     OPEN YOUR SURPRISE ♡
   </button>
-
   <section class="message" id="message" aria-live="polite">
     <strong>Happy Birthday! 🤍</strong>
     Wishing you a year filled with happiness, beautiful moments,
@@ -823,7 +1053,6 @@ button:disabled {
     <div class="eyebrow">A little reminder for you</div>
 
     <h2 class="special-title">10 Things That Make You Special ♡</h2>
-
     <p class="special-description">
       There are so many wonderful things about you.
       Here are just ten of them.
@@ -838,7 +1067,6 @@ button:disabled {
         <div class="progress-fill" id="progressFill"></div>
       </div>
     </div>
-
     <div class="feature-card" id="featureCard">
       <div class="feature-number" id="featureNumber">READY?</div>
       <div class="feature-name" id="featureName">Discover Something ♡</div>
@@ -852,7 +1080,6 @@ button:disabled {
     <div class="hint" id="featureHint">
       TAP TO DISCOVER THE NEXT ONE
     </div>
-
     <div class="all-features" id="allFeatures"></div>
 
     <div class="final-message" id="finalMessage">
@@ -868,7 +1095,6 @@ button:disabled {
         LET'S PLAY A LITTLE GAME ♡
       </button>
     </div>
-
     <section class="quiz-section" id="quizSection">
 
       <div class="eyebrow">A little game for you</div>
@@ -878,7 +1104,6 @@ button:disabled {
       <p class="quiz-description">
         Ten little questions, just to make you smile.
       </p>
-
       <div class="quiz-progress-area">
         <div class="quiz-progress-text">
           <span id="quizCounter">QUESTION 1 OF 10</span>
@@ -888,7 +1113,6 @@ button:disabled {
           <div class="quiz-progress-fill" id="quizProgressFill"></div>
         </div>
       </div>
-
       <div id="quizQuestionArea">
         <div class="quiz-question-number" id="quizQuestionNumber">
           QUESTION 01
@@ -896,7 +1120,6 @@ button:disabled {
         <h3 class="quiz-question-title" id="quizQuestionTitle"></h3>
         <div class="quiz-answers" id="quizAnswers"></div>
       </div>
-
       <div class="quiz-navigation">
         <button type="button" class="quiz-back" id="quizBackBtn">
           ← BACK
@@ -918,7 +1141,6 @@ button:disabled {
         Thank you for playing along!
         I hope these little questions brought a smile to your face.
       </p>
-
       <div class="quiz-finish-note">
         Always remember that you are special,
         your dreams matter, and you deserve
@@ -934,7 +1156,6 @@ button:disabled {
       <button type="button" class="restart-quiz" id="restartQuizBtn">
         PLAY AGAIN ♡
       </button>
-
       <!-- OPEN THE FOURTH SECTION -->
       <div style="margin-top:30px;">
         <p class="special-description">
@@ -952,7 +1173,6 @@ button:disabled {
     ================================== -->
 
     <section class="wishes-section" id="wishesSection">
-
       <div class="eyebrow">A little universe of dreams</div>
 
       <div class="wishes-sky" id="wishesSky">
@@ -969,7 +1189,6 @@ button:disabled {
         </div>
 
         <div class="stars-container" id="starsContainer">
-
           <!-- FIVE BIG STARS -->
           <button type="button" class="wish-star big" data-wish="0"
             aria-label="Discover dream one">✦</button>
@@ -981,7 +1200,6 @@ button:disabled {
             aria-label="Discover dream four">✦</button>
           <button type="button" class="wish-star big" data-wish="4"
             aria-label="Discover dream five">✦</button>
-
           <!-- EIGHT SMALL STARS -->
           <button type="button" class="wish-star small" data-wish="5"
             aria-label="Discover dream six">✧</button>
@@ -999,7 +1217,6 @@ button:disabled {
             aria-label="Discover dream twelve">✧</button>
           <button type="button" class="wish-star small" data-wish="12"
             aria-label="Discover dream thirteen">✧</button>
-
         </div>
 
         <div class="wish-display" id="wishDisplay" aria-live="polite">
@@ -1008,7 +1225,6 @@ button:disabled {
             Choose a shining star to reveal its wish ♡
           </div>
         </div>
-
         <!-- THIS APPEARS AFTER ALL 13 STARS -->
         <div class="wishes-complete" id="wishesComplete">
           <div style="font-size:48px;margin-bottom:15px;">🌌</div>
@@ -1025,8 +1241,139 @@ button:disabled {
             BACK TO HOME ♡
           </button>
         </div>
-
       </div>
+    </section>
+
+    <!-- =================================
+         FIFTH SECTION: SPIN THE WHEEL
+    ================================== -->
+
+    <section class="new-game-section" id="wheelSection">
+
+      <div class="eyebrow">A little game of surprises</div>
+
+      <h2 class="game-heading">Spin the Wheel 🎡</h2>
+
+      <p class="game-description">
+        Give the wheel a spin and discover a little question.
+        Four spins, four answers, and four little memories.
+      </p>
+
+      <div class="wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+
+        <div class="wheel" id="questionWheel">
+          <div class="wheel-label">A Funny<br>Question 😂</div>
+          <div class="wheel-label">A Sweet<br>Question 💗</div>
+          <div class="wheel-label">A Big<br>Dream ✨</div>
+          <div class="wheel-label">Future<br>Dreams 🌷</div>
+          <div class="wheel-center"></div>
+        </div>
+      </div>
+
+      <div id="wheelStartArea">
+        <p class="game-description" id="wheelCounter">
+          READY FOR YOUR FIRST SPIN? ♡
+        </p>
+        <button type="button" id="spinWheelBtn">
+          SPIN THE WHEEL ♡
+        </button>
+      </div>
+
+      <div class="wheel-question-box" id="wheelQuestionBox">
+        <div class="eyebrow" id="wheelQuestionNumber">
+          QUESTION 1 OF 4
+        </div>
+
+        <h3 class="wheel-question" id="wheelQuestionText"></h3>
+
+        <textarea
+          class="wheel-answer"
+          id="wheelAnswer"
+          placeholder="Write your answer here... 💜"
+        ></textarea>
+
+        <div class="wheel-status" id="wheelStatus"></div>
+
+        <button type="button" id="submitWheelAnswerBtn">
+          SUBMIT ANSWER ♡
+        </button>
+      </div>
+
+      <div class="wheel-complete" id="wheelComplete">
+        <div style="font-size:48px;">🎉💗🎉</div>
+        <h3 class="game-heading">You Did It!</h3>
+        <p class="game-description">
+          Four spins, four answers, and lots of lovely moments.
+          Thank you for playing, Menna! 🤍
+        </p>
+        <button type="button" id="goToPuzzleBtn">
+          ONE LAST SURPRISE 🧩
+        </button>
+      </div>
+
+    </section>
+
+    <!-- =================================
+         SIXTH SECTION: BIRTHDAY PUZZLE
+    ================================== -->
+
+    <section class="puzzle-section" id="puzzleSection">
+
+      <div class="eyebrow">One last little challenge</div>
+
+      <h2 class="game-heading">A Birthday Puzzle 🧩</h2>
+
+      <p class="game-description">
+        Put all nine pieces in the right places
+        and reveal your birthday surprise! 🎂
+      </p>
+
+      <div class="puzzle-progress" id="puzzleProgress">
+        0 OF 9 PIECES PLACED
+      </div>
+
+      <div class="puzzle-art">
+        <div class="puzzle-board" id="puzzleBoard">
+          <div class="puzzle-slot" data-slot="0"></div>
+          <div class="puzzle-slot" data-slot="1"></div>
+          <div class="puzzle-slot" data-slot="2"></div>
+          <div class="puzzle-slot" data-slot="3"></div>
+          <div class="puzzle-slot" data-slot="4"></div>
+          <div class="puzzle-slot" data-slot="5"></div>
+          <div class="puzzle-slot" data-slot="6"></div>
+          <div class="puzzle-slot" data-slot="7"></div>
+          <div class="puzzle-slot" data-slot="8"></div>
+        </div>
+      </div>
+
+      <p class="game-description">
+        Drag each piece from below into its correct place.
+      </p>
+
+      <div class="puzzle-tray" id="puzzleTray"></div>
+
+      <div class="puzzle-finish" id="puzzleFinish">
+        <div style="font-size:55px;margin-bottom:12px;">
+          🎂🎁💜
+        </div>
+
+        <h3>A Little Surprise for You 💜</h3>
+
+        <p>
+          Happy Birthday, Menna! 🎂
+          <br>
+          May your life always be filled with happiness,
+          beautiful moments, and dreams coming true. ✨
+          <br>
+          You deserve all the beautiful things. 🤍
+        </p>
+
+        <button type="button" class="puzzle-home" id="puzzleHomeBtn">
+          BACK TO HOME ♡
+        </button>
+      </div>
+
     </section>
 
   </section>
@@ -1045,7 +1392,6 @@ button:disabled {
 ===================================== */
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
-
 const SUPABASE_URL = "https://jjsbztzmrswotwwrufsv.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Orf0SPjloRSJQWo5tfaFnw_-YoK4A_t";
 
@@ -1062,13 +1408,11 @@ const supabase = createClient(
 const button = document.getElementById('surpriseBtn');
 const message = document.getElementById('message');
 const specialSection = document.getElementById('specialSection');
-
 const nextButton = document.getElementById('nextFeatureBtn');
 const featureNumber = document.getElementById('featureNumber');
 const featureName = document.getElementById('featureName');
 const featureEmoji = document.getElementById('featureEmoji');
 const featureHint = document.getElementById('featureHint');
-
 const progressCount = document.getElementById('progressCount');
 const progressFill = document.getElementById('progressFill');
 const allFeatures = document.getElementById('allFeatures');
@@ -1078,19 +1422,16 @@ const quizStartArea = document.getElementById('quizStartArea');
 const startQuizBtn = document.getElementById('startQuizBtn');
 const quizSection = document.getElementById('quizSection');
 const quizFinish = document.getElementById('quizFinish');
-
 const quizCounter = document.getElementById('quizCounter');
 const quizPercent = document.getElementById('quizPercent');
 const quizProgressFill = document.getElementById('quizProgressFill');
 const quizQuestionNumber = document.getElementById('quizQuestionNumber');
 const quizQuestionTitle = document.getElementById('quizQuestionTitle');
 const quizAnswers = document.getElementById('quizAnswers');
-
 const quizBackBtn = document.getElementById('quizBackBtn');
 const quizNextBtn = document.getElementById('quizNextBtn');
 const restartQuizBtn = document.getElementById('restartQuizBtn');
 const saveStatus = document.getElementById('saveStatus');
-
 /* FOURTH SECTION ELEMENTS */
 const openWishesBtn = document.getElementById('openWishesBtn');
 const wishesSection = document.getElementById('wishesSection');
@@ -1100,7 +1441,6 @@ const wishDisplayText = document.getElementById('wishDisplayText');
 const wishesComplete = document.getElementById('wishesComplete');
 const backHomeBtn = document.getElementById('backHomeBtn');
 const wishStars = document.querySelectorAll('.wish-star');
-
 
 /* =====================================
    SPECIAL THINGS
@@ -1121,11 +1461,9 @@ const features = [
 
 let currentFeature = 0;
 
-
 /* =====================================
    QUIZ QUESTIONS
 ===================================== */
-
 const questions = [
   {
     title:"If you could have one superpower, what would you choose?",
@@ -1218,7 +1556,6 @@ const questions = [
     ]
   }
 ];
-
 let currentQuestion = 0;
 let selectedAnswers = new Array(questions.length).fill(null);
 
@@ -1235,7 +1572,6 @@ function createHearts(amount = 24) {
       heart.className = 'heart';
       heart.textContent =
         ['♡','♥','✦','✨'][Math.floor(Math.random() * 4)];
-
       heart.style.left = Math.random() * 100 + 'vw';
       heart.style.fontSize = (14 + Math.random() * 20) + 'px';
       heart.style.animationDuration = (3 + Math.random() * 3) + 's';
@@ -1254,7 +1590,6 @@ function createHearts(amount = 24) {
 
 button.addEventListener('click', () => {
   message.classList.add('show');
-
   button.textContent = 'A LITTLE MORE HAPPINESS ♡';
   button.disabled = true;
 
@@ -1277,7 +1612,6 @@ button.addEventListener('click', () => {
 
 nextButton.addEventListener('click', () => {
   if (currentFeature >= features.length) return;
-
   const feature = features[currentFeature];
 
   document.body.className = 'color-' + (currentFeature + 1);
@@ -1293,7 +1627,6 @@ nextButton.addEventListener('click', () => {
   featureName.style.animation = 'featureReveal .65s ease both';
 
   currentFeature++;
-
   progressCount.textContent = currentFeature + ' / 10';
   progressFill.style.width = (currentFeature * 10) + '%';
 
@@ -1311,7 +1644,6 @@ nextButton.addEventListener('click', () => {
 /* =====================================
    SHOW ALL TEN FEATURES
 ===================================== */
-
 nextButton.addEventListener('click', () => {
   if (currentFeature !== features.length) return;
   if (allFeatures.classList.contains('show')) return;
@@ -1327,7 +1659,6 @@ nextButton.addEventListener('click', () => {
 
     const name = document.createElement('span');
     name.textContent = feature.name;
-
     item.style.animationDelay = (index * 0.08) + 's';
 
     item.appendChild(emoji);
@@ -1349,7 +1680,6 @@ nextButton.addEventListener('click', () => {
   quizStartArea.style.display = 'block';
 
   createHearts(35);
-
   setTimeout(() => {
     allFeatures.scrollIntoView({
       behavior:'smooth',
@@ -1371,7 +1701,6 @@ startQuizBtn.addEventListener('click', () => {
   currentQuestion = 0;
 
   showQuestion();
-
   setTimeout(() => {
     quizSection.scrollIntoView({
       behavior:'smooth',
@@ -1393,7 +1722,6 @@ function showQuestion() {
 
   quizCounter.textContent =
     'QUESTION ' + number + ' OF ' + questions.length;
-
   quizPercent.textContent = percentage + '%';
   quizProgressFill.style.width = percentage + '%';
 
@@ -1410,7 +1738,6 @@ function showQuestion() {
     option.type = 'button';
     option.className = 'quiz-option';
     option.textContent = answer;
-
     if (selectedAnswers[currentQuestion] === index) {
       option.classList.add('selected');
     }
@@ -1431,7 +1758,6 @@ function showQuestion() {
       : 'NEXT →';
 }
 
-
 /* =====================================
    SAVE ANSWERS TO SUPABASE
 ===================================== */
@@ -1451,7 +1777,6 @@ async function saveAnswersToSupabase() {
   restartQuizBtn.disabled = true;
 
   try {
-
     const { error } = await supabase
       .from("answer")
       .insert(rows);
@@ -1473,7 +1798,6 @@ async function saveAnswersToSupabase() {
       "We couldn't save your answers. Please try again later. 🤍";
 
     saveStatus.style.color = "#ffe0e8";
-
     const retryButton = document.createElement('button');
 
     retryButton.type = 'button';
@@ -1495,7 +1819,6 @@ async function saveAnswersToSupabase() {
 
   }
 }
-
 
 /* =====================================
    NEXT QUESTION / FINISH QUIZ
@@ -1524,7 +1847,6 @@ quizNextBtn.addEventListener('click', async () => {
     await showQuizResult();
 
   }
-
 });
 
 
@@ -1550,7 +1872,6 @@ async function showQuizResult() {
   quizFinish.classList.add('show');
 
   saveStatus.textContent = "Saving your answers... ♡";
-
   createHearts(35);
 
   quizFinish.scrollIntoView({
@@ -1578,7 +1899,6 @@ restartQuizBtn.addEventListener('click', () => {
   saveStatus.textContent = '';
 
   showQuestion();
-
   quizSection.scrollIntoView({
     behavior:'smooth',
     block:'center'
@@ -1595,7 +1915,6 @@ restartQuizBtn.addEventListener('click', () => {
   The first five wishes belong to the BIG stars.
   The remaining eight wishes belong to the SMALL stars.
 */
-
 const dreams = [
   // BIG STARS
   "Performing Hajj at the Holy House of Allah.",
@@ -1603,7 +1922,6 @@ const dreams = [
   "Earning a PhD in Biotechnology.",
   "Building a Happy and Successful Marriage.",
   "Excelling in Life and Growing Closer to Allah.",
-
   // SMALL STARS
   "Traveling and Exploring the World.",
   "Achieving Financial Stability.",
@@ -1622,7 +1940,6 @@ let wishesFinished = false;
 /* OPEN THE STAR PAGE */
 
 openWishesBtn.addEventListener('click', () => {
-
   wishesSection.classList.add('show');
 
   setTimeout(() => {
@@ -1645,7 +1962,6 @@ wishStars.forEach((star) => {
 
     const dreamIndex = Number(star.dataset.wish);
     const dream = dreams[dreamIndex];
-
     // Show the selected wish.
     wishDisplayText.className = 'wish-display-text';
     wishDisplayText.textContent = dream;
@@ -1658,7 +1974,6 @@ wishStars.forEach((star) => {
     if (!discoveredDreams.has(dreamIndex)) {
       discoveredDreams.add(dreamIndex);
       star.classList.add('opened');
-
       wishesCounter.textContent =
         discoveredDreams.size + ' OF 13 DREAMS DISCOVERED';
 
@@ -1684,7 +1999,6 @@ function finishTheUniverse() {
   if (wishesFinished) return;
 
   wishesFinished = true;
-
   // Give the last wish a moment to be seen.
   setTimeout(() => {
 
@@ -1700,7 +2014,6 @@ function finishTheUniverse() {
       wishesCounter.textContent = 'ALL 13 DREAMS DISCOVERED ✨';
 
       wishesComplete.classList.add('show');
-
       setTimeout(() => {
         wishesComplete.scrollIntoView({
           behavior:'smooth',
@@ -1728,8 +2041,522 @@ backHomeBtn.addEventListener('click', () => {
 
 });
 
+
+/* =====================================
+   FIFTH SECTION: SPIN THE WHEEL
+===================================== */
+
+const wheelSection = document.getElementById('wheelSection');
+const questionWheel = document.getElementById('questionWheel');
+const spinWheelBtn = document.getElementById('spinWheelBtn');
+const wheelStartArea = document.getElementById('wheelStartArea');
+const wheelCounter = document.getElementById('wheelCounter');
+const wheelQuestionBox = document.getElementById('wheelQuestionBox');
+const wheelQuestionNumber = document.getElementById('wheelQuestionNumber');
+const wheelQuestionText = document.getElementById('wheelQuestionText');
+const wheelAnswer = document.getElementById('wheelAnswer');
+const wheelStatus = document.getElementById('wheelStatus');
+const submitWheelAnswerBtn = document.getElementById('submitWheelAnswerBtn');
+const wheelComplete = document.getElementById('wheelComplete');
+const goToPuzzleBtn = document.getElementById('goToPuzzleBtn');
+
+const wheelQuestions = [
+  "If you could have one silly superpower, what would it be?",
+  "What is one little thing that always makes you smile?",
+  "What is the one dream you wish would come true this year?",
+  "What does your dream life look like five years from now?"
+];
+
+let wheelQuestionOrder = [];
+let wheelCurrentIndex = 0;
+let wheelIsSpinning = false;
+let wheelSaving = false;
+let wheelRotation = 0;
+
+function prepareWheelQuestions() {
+  wheelQuestionOrder = [0, 1, 2, 3];
+
+  for (let i = wheelQuestionOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [wheelQuestionOrder[i], wheelQuestionOrder[j]] =
+      [wheelQuestionOrder[j], wheelQuestionOrder[i]];
+  }
+}
+
+prepareWheelQuestions();
+
+spinWheelBtn.addEventListener('click', () => {
+
+  if (wheelIsSpinning || wheelCurrentIndex >= 4) return;
+
+  wheelIsSpinning = true;
+  spinWheelBtn.disabled = true;
+  wheelQuestionBox.classList.remove('show');
+
+  const selectedQuestion = wheelQuestionOrder[wheelCurrentIndex];
+
+  const sectorAngle = 360 / 4;
+  const targetAngle = 360 - (selectedQuestion * sectorAngle + sectorAngle / 2);
+
+  const extraSpins = 5 + Math.floor(Math.random() * 3);
+  wheelRotation += extraSpins * 360 + targetAngle;
+
+  questionWheel.style.transform = `rotate(${wheelRotation}deg)`;
+
+  setTimeout(() => {
+
+    wheelQuestionNumber.textContent =
+      `QUESTION ${wheelCurrentIndex + 1} OF 4`;
+
+    wheelQuestionText.textContent =
+      wheelQuestions[selectedQuestion];
+
+    wheelAnswer.value = '';
+    wheelStatus.textContent = '';
+
+    wheelQuestionBox.classList.add('show');
+    wheelQuestionBox.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+
+    wheelIsSpinning = false;
+    spinWheelBtn.disabled = false;
+    wheelStartArea.style.display = 'none';
+
+  }, 4100);
+
+});
+
+
+submitWheelAnswerBtn.addEventListener('click', async () => {
+
+  if (wheelSaving) return;
+
+  const answerText = wheelAnswer.value.trim();
+
+  if (!answerText) {
+    wheelStatus.textContent = 'Write your answer first, Menna ♡';
+    wheelStatus.style.color = '#ffe0e8';
+    return;
+  }
+
+  const questionIndex = wheelQuestionOrder[wheelCurrentIndex];
+
+  wheelSaving = true;
+  submitWheelAnswerBtn.disabled = true;
+  wheelStatus.textContent = 'Saving your answer... ♡';
+  wheelStatus.style.color = '#fff4fa';
+
+  try {
+
+    const { error } = await supabase
+      .from('answer')
+      .insert({
+        visitor_name: 'Menna',
+        question: wheelQuestions[questionIndex],
+        selected_answer: answerText
+      });
+
+    if (error) throw error;
+
+    wheelCurrentIndex++;
+
+    wheelStatus.textContent = 'Your answer has been saved! 🤍';
+    wheelStatus.style.color = '#e5ffdf';
+
+    if (wheelCurrentIndex === 4) {
+
+      wheelQuestionBox.classList.remove('show');
+      wheelComplete.classList.add('show');
+      createHearts(35);
+
+      wheelComplete.scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+      });
+
+    } else {
+
+      wheelCounter.textContent =
+        `${wheelCurrentIndex} OF 4 QUESTIONS ANSWERED`;
+
+      wheelQuestionBox.classList.remove('show');
+      wheelStartArea.style.display = 'block';
+
+      spinWheelBtn.textContent = 'SPIN AGAIN ♡';
+      spinWheelBtn.disabled = false;
+
+      wheelStartArea.scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+      });
+
+    }
+
+  } catch (error) {
+
+    console.error('Wheel answer save error:', error);
+
+    wheelStatus.textContent =
+      "We couldn't save your answer. Your text is still here. Please try again. 🤍";
+
+    wheelStatus.style.color = '#ffe0e8';
+
+  } finally {
+
+    wheelSaving = false;
+    submitWheelAnswerBtn.disabled = false;
+
+  }
+
+});
+
+
+/* OPEN WHEEL AFTER THE DREAMS ARE COMPLETE */
+
+backHomeBtn.addEventListener('click', () => {
+
+  wheelSection.classList.add('show');
+
+  setTimeout(() => {
+    wheelSection.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }, 250);
+
+});
+
+
+/* =====================================
+   SIXTH SECTION: BIRTHDAY PUZZLE
+===================================== */
+
+const puzzleSection = document.getElementById('puzzleSection');
+const puzzleBoard = document.getElementById('puzzleBoard');
+const puzzleTray = document.getElementById('puzzleTray');
+const puzzleProgress = document.getElementById('puzzleProgress');
+const puzzleFinish = document.getElementById('puzzleFinish');
+const puzzleHomeBtn = document.getElementById('puzzleHomeBtn');
+
+let puzzlePlaced = 0;
+let activePuzzlePiece = null;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let puzzleOriginalPosition = null;
+
+/* Create a birthday illustration as an SVG image */
+
+const birthdaySVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe1ee"/>
+      <stop offset="100%" stop-color="#d9c5f5"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4fb"/>
+      <stop offset="100%" stop-color="#e9b8d7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bg)"/>
+
+  <circle cx="75" cy="90" r="28" fill="#fff" opacity=".6"/>
+  <circle cx="510" cy="100" r="35" fill="#fff" opacity=".5"/>
+  <circle cx="80" cy="480" r="22" fill="#fff" opacity=".5"/>
+  <circle cx="520" cy="470" r="25" fill="#fff" opacity=".6"/>
+
+  <g fill="#fff4a8">
+    <path d="M160 70 l8 18 20 2 -15 13 4 20 -17 -10 -17 10 4 -20 -15 -13 20 -2z"/>
+    <path d="M450 210 l7 15 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2z"/>
+    <path d="M115 330 l6 13 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z"/>
+    <path d="M480 390 l7 15 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2z"/>
+  </g>
+
+  <g>
+    <path d="M110 210 Q80 160 115 130 Q150 105 170 150 Q190 105 225 130 Q260 165 215 210Z" fill="#d9a7e8"/>
+    <path d="M110 210 Q160 245 215 210" fill="none" stroke="#a77bb8" stroke-width="4"/>
+    <path d="M160 210 Q160 250 155 280" fill="none" stroke="#a77bb8" stroke-width="3"/>
+    <path d="M390 180 Q360 130 395 100 Q430 75 450 120 Q470 75 505 100 Q540 135 495 180Z" fill="#f4b9d5"/>
+    <path d="M390 180 Q440 215 495 180" fill="none" stroke="#b77b9b" stroke-width="4"/>
+    <path d="M445 180 Q445 220 450 255" fill="none" stroke="#b77b9b" stroke-width="3"/>
+  </g>
+
+  <g>
+    <rect x="130" y="420" width="105" height="100" rx="10" fill="#f6b5d1"/>
+    <rect x="170" y="420" width="25" height="100" fill="#fff4d6"/>
+    <rect x="130" y="450" width="105" height="18" fill="#fff4d6"/>
+    <path d="M180 420 Q145 380 160 380 Q180 380 182 410 Q190 375 210 385 Q220 400 190 420Z" fill="#fff4d6"/>
+
+    <rect x="365" y="430" width="110" height="90" rx="10" fill="#bba3e8"/>
+    <rect x="408" y="430" width="25" height="90" fill="#fff4d6"/>
+    <rect x="365" y="460" width="110" height="17" fill="#fff4d6"/>
+    <path d="M420 430 Q385 390 400 385 Q420 385 422 420 Q430 380 450 390 Q460 405 430 430Z" fill="#fff4d6"/>
+  </g>
+
+  <ellipse cx="300" cy="500" rx="190" ry="25" fill="#b58bbf" opacity=".35"/>
+
+  <g>
+    <rect x="190" y="330" width="220" height="125" rx="22" fill="url(#cake)"/>
+    <path d="M190 355 Q220 375 245 355 Q270 375 295 355 Q320 375 345 355 Q375 375 410 355 L410 380 L190 380Z" fill="#fff"/>
+    <rect x="215" y="280" width="170" height="75" rx="18" fill="#f7c5df"/>
+    <path d="M215 305 Q240 325 260 305 Q285 325 305 305 Q330 325 350 305 Q370 325 385 305 L385 330 L215 330Z" fill="#fff6fb"/>
+    <rect x="285" y="230" width="30" height="55" rx="8" fill="#fff1bd"/>
+    <path d="M300 230 Q270 205 295 185 Q320 205 300 230Z" fill="#ffbd69"/>
+    <path d="M300 230 Q290 210 300 195 Q312 215 300 230Z" fill="#fff4a8"/>
+    <text x="300" y="415" font-family="Georgia" font-size="30" text-anchor="middle" fill="#9a668e">Happy Birthday</text>
+    <text x="300" y="445" font-family="Arial" font-size="17" text-anchor="middle" fill="#9a668e">Menna ♡</text>
+  </g>
+
+  <g fill="#fff">
+    <circle cx="265" cy="270" r="5"/>
+    <circle cx="335" cy="270" r="5"/>
+    <circle cx="245" cy="390" r="5"/>
+    <circle cx="355" cy="390" r="5"/>
+    <circle cx="300" cy="365" r="5"/>
+  </g>
+</svg>
+`;
+
+const birthdayImageURL =
+  'url("data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(birthdaySVG) +
+  '")';
+
+function shuffleArray(array) {
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+function createPuzzle() {
+
+  puzzleTray.innerHTML = '';
+  puzzlePlaced = 0;
+
+  puzzleProgress.textContent = '0 OF 9 PIECES PLACED';
+
+  document.querySelectorAll('.puzzle-slot').forEach(slot => {
+    slot.innerHTML = '';
+    slot.classList.remove('correct');
+  });
+
+  const shuffledPieces = shuffleArray([0,1,2,3,4,5,6,7,8]);
+
+  shuffledPieces.forEach(pieceNumber => {
+
+    const piece = document.createElement('div');
+
+    piece.className = 'puzzle-piece';
+    piece.dataset.piece = pieceNumber;
+
+    const row = Math.floor(pieceNumber / 3);
+    const column = pieceNumber % 3;
+
+    piece.style.backgroundImage = birthdayImageURL;
+    piece.style.backgroundPosition =
+      `${column * 50}% ${row * 50}%`;
+
+    piece.addEventListener('pointerdown', startPuzzleDrag);
+
+    puzzleTray.appendChild(piece);
+
+  });
+
+}
+
+function startPuzzleDrag(event) {
+
+  if (event.button !== undefined && event.button !== 0) return;
+
+  const piece = event.currentTarget;
+
+  if (piece.classList.contains('placed')) return;
+
+  event.preventDefault();
+
+  activePuzzlePiece = piece;
+
+  const rect = piece.getBoundingClientRect();
+
+  dragOffsetX = event.clientX - rect.left;
+  dragOffsetY = event.clientY - rect.top;
+
+  puzzleOriginalPosition = {
+    parent: piece.parentElement,
+    nextSibling: piece.nextSibling
+  };
+
+  piece.classList.add('dragging');
+
+  piece.style.left = (event.clientX - dragOffsetX) + 'px';
+  piece.style.top = (event.clientY - dragOffsetY) + 'px';
+
+  document.body.appendChild(piece);
+
+  piece.setPointerCapture(event.pointerId);
+
+  piece.addEventListener('pointermove', movePuzzlePiece);
+  piece.addEventListener('pointerup', finishPuzzleDrag);
+  piece.addEventListener('pointercancel', cancelPuzzleDrag);
+
+}
+
+function movePuzzlePiece(event) {
+
+  if (!activePuzzlePiece) return;
+
+  activePuzzlePiece.style.left =
+    (event.clientX - dragOffsetX) + 'px';
+
+  activePuzzlePiece.style.top =
+    (event.clientY - dragOffsetY) + 'px';
+
+}
+
+function finishPuzzleDrag(event) {
+
+  if (!activePuzzlePiece) return;
+
+  const piece = activePuzzlePiece;
+
+  piece.removeEventListener('pointermove', movePuzzlePiece);
+  piece.removeEventListener('pointerup', finishPuzzleDrag);
+  piece.removeEventListener('pointercancel', cancelPuzzleDrag);
+
+  piece.classList.remove('dragging');
+
+  const target = document.elementFromPoint(
+    event.clientX,
+    event.clientY
+  );
+
+  const slot = target ? target.closest('.puzzle-slot') : null;
+
+  if (
+    slot &&
+    Number(slot.dataset.slot) === Number(piece.dataset.piece) &&
+    !slot.classList.contains('correct')
+  ) {
+
+    piece.classList.add('placed');
+
+    piece.style.position = 'absolute';
+    piece.style.left = '0';
+    piece.style.top = '0';
+    piece.style.width = '100%';
+    piece.style.height = '100%';
+
+    slot.appendChild(piece);
+    slot.classList.add('correct');
+
+    puzzlePlaced++;
+
+    puzzleProgress.textContent =
+      `${puzzlePlaced} OF 9 PIECES PLACED`;
+
+    createHearts(2);
+
+    if (puzzlePlaced === 9) {
+      finishPuzzle();
+    }
+
+  } else {
+
+    returnPuzzlePiece(piece);
+
+  }
+
+  activePuzzlePiece = null;
+
+}
+
+function cancelPuzzleDrag() {
+
+  if (!activePuzzlePiece) return;
+
+  const piece = activePuzzlePiece;
+
+  piece.removeEventListener('pointermove', movePuzzlePiece);
+  piece.removeEventListener('pointerup', finishPuzzleDrag);
+  piece.removeEventListener('pointercancel', cancelPuzzleDrag);
+
+  piece.classList.remove('dragging');
+
+  returnPuzzlePiece(piece);
+
+  activePuzzlePiece = null;
+
+}
+
+function returnPuzzlePiece(piece) {
+
+  if (!puzzleOriginalPosition) return;
+
+  const original = puzzleOriginalPosition;
+
+  piece.style.position = '';
+  piece.style.left = '';
+  piece.style.top = '';
+  piece.style.width = '';
+  piece.style.height = '';
+
+  if (
+    original.nextSibling &&
+    original.nextSibling.parentElement === original.parent
+  ) {
+    original.parent.insertBefore(piece, original.nextSibling);
+  } else {
+    original.parent.appendChild(piece);
+  }
+
+}
+
+function finishPuzzle() {
+
+  createHearts(50);
+
+  puzzleFinish.classList.add('show');
+
+  puzzleFinish.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+}
+
+goToPuzzleBtn.addEventListener('click', () => {
+
+  puzzleSection.classList.add('show');
+
+  createPuzzle();
+
+  setTimeout(() => {
+    puzzleSection.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }, 200);
+
+});
+
+puzzleHomeBtn.addEventListener('click', () => {
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+});
+
 </script>
 
 </body>
 </html>
-```
