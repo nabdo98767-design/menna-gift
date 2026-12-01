@@ -1,96 +1,606 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#926f95">
-  <title>A Little Surprise for Menna 💜</title>
-  <style>
-    :root { --plum:#926f95; --deep:#684d70; --pink:#f7dce8; --cream:#fffafc; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; overflow-x:hidden;
-      font-family: Georgia, "Times New Roman", serif;
-      color:#fff; background:linear-gradient(145deg,#a17da2 0%,#87648d 55%,#71557c 100%);
-      display:grid; place-items:center; padding:24px;
-    }
-    .glow { position:fixed; width:280px; height:280px; border-radius:50%; filter:blur(70px); opacity:.24; pointer-events:none; }
-    .glow.one { background:#ffd9e8; top:-90px; left:-80px; }
-    .glow.two { background:#e7c6ff; bottom:-100px; right:-70px; }
-    .card {
-      width:min(100%,520px); position:relative; text-align:center;
-      padding:clamp(28px,7vw,52px) clamp(22px,6vw,42px);
-      border:1px solid rgba(255,255,255,.35); border-radius:30px;
-      background:rgba(255,255,255,.12); backdrop-filter:blur(12px);
-      box-shadow:0 22px 70px rgba(42,20,48,.22);
-      animation:rise .9s ease both;
-    }
-    .eyebrow { letter-spacing:.22em; text-transform:uppercase; font:600 11px Arial,sans-serif; opacity:.85; }
-    h1 { font-size:clamp(38px,9vw,58px); line-height:1.05; margin:18px 0 10px; font-weight:normal; }
-    .subtitle { font:16px/1.7 Arial,sans-serif; color:#fff5fb; margin:0 auto 25px; max-width:360px; }
-    .cake { font-size:76px; display:inline-block; margin:12px 0 18px; filter:drop-shadow(0 9px 12px rgba(56,25,59,.2)); animation:float 3s ease-in-out infinite; }
-    button {
-      border:0; border-radius:999px; padding:15px 25px; cursor:pointer;
-      color:#76577d; background:#fff8fc; font:700 14px Arial,sans-serif;
-      letter-spacing:.04em; box-shadow:0 8px 24px rgba(54,27,58,.2);
-      transition:transform .2s, box-shadow .2s;
-    }
-    button:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(54,27,58,.28); }
-    button:active { transform:scale(.98); }
-    .message {
-      display:none; margin-top:26px; padding:22px 18px 18px;
-      border-radius:20px; background:rgba(255,250,253,.94); color:#74577a;
-      font:16px/1.8 Arial,sans-serif; animation:fade .65s ease both;
-    }
-    .message.show { display:block; }
-    .message strong { display:block; font:normal 27px Georgia,serif; margin-bottom:8px; color:#8b648f; }
-    .signature { margin-top:16px; font:italic 15px Georgia,serif; color:#956e98; }
-    .footer { margin-top:27px; font:11px Arial,sans-serif; letter-spacing:.12em; opacity:.75; }
-    .heart { position:fixed; bottom:-30px; pointer-events:none; animation:drift linear forwards; opacity:.8; }
-    .sparkle { color:#ffe7a8; }
-    @keyframes rise { from {opacity:0; transform:translateY(22px)} to {opacity:1;transform:translateY(0)} }
-    @keyframes fade { from {opacity:0; transform:translateY(8px)} to {opacity:1;transform:translateY(0)} }
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
-    @keyframes drift { to { transform:translateY(-110vh) rotate(25deg); opacity:0; } }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after {animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important;} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#926f95">
+<title>A Little Surprise for Menna 💜</title>
+
+<style>
+:root {
+  --plum:#926f95;
+  --deep:#684d70;
+  --pink:#f7dce8;
+  --cream:#fffafc;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+  color:#fff;
+  background:linear-gradient(145deg,#a17da2,#87648d 55%,#71557c);
+  display:grid;
+  place-items:center;
+  padding:24px;
+  transition:background 1s ease;
+}
+
+body.color-1 { background:linear-gradient(145deg,#a17da2,#87648d,#71557c); }
+body.color-2 { background:linear-gradient(145deg,#d18cae,#a66e9d,#765b91); }
+body.color-3 { background:linear-gradient(145deg,#bd91c7,#9976ad,#705d91); }
+body.color-4 { background:linear-gradient(145deg,#d99dbb,#ad83aa,#80658f); }
+body.color-5 { background:linear-gradient(145deg,#b58dbb,#8b72a8,#675b91); }
+body.color-6 { background:linear-gradient(145deg,#e2a6bd,#bd85aa,#89658e); }
+body.color-7 { background:linear-gradient(145deg,#b68bb2,#986c9e,#725b89); }
+body.color-8 { background:linear-gradient(145deg,#d69fcb,#a87bb2,#79638e); }
+body.color-9 { background:linear-gradient(145deg,#c5a0d0,#9b7bae,#735d91); }
+body.color-10 { background:linear-gradient(145deg,#e6a9c7,#c184b4,#886a9d); }
+
+.glow {
+  position:fixed;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  filter:blur(70px);
+  opacity:.24;
+  pointer-events:none;
+}
+
+.glow.one { background:#ffd9e8;top:-90px;left:-80px; }
+.glow.two { background:#e7c6ff;bottom:-100px;right:-70px; }
+
+.card {
+  width:min(100%,560px);
+  position:relative;
+  text-align:center;
+  padding:clamp(28px,7vw,52px) clamp(22px,6vw,42px);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:30px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  box-shadow:0 22px 70px rgba(42,20,48,.22);
+  animation:rise .9s ease both;
+}
+
+.eyebrow {
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font:600 11px Arial,sans-serif;
+  opacity:.85;
+}
+
+h1 {
+  font-size:clamp(38px,9vw,58px);
+  line-height:1.05;
+  margin:18px 0 10px;
+  font-weight:normal;
+}
+
+.subtitle {
+  font:16px/1.7 Arial,sans-serif;
+  color:#fff5fb;
+  margin:0 auto 25px;
+  max-width:380px;
+}
+
+.cake {
+  font-size:76px;
+  display:inline-block;
+  margin:12px 0 18px;
+  filter:drop-shadow(0 9px 12px rgba(56,25,59,.2));
+  animation:float 3s ease-in-out infinite;
+}
+
+button {
+  border:0;
+  border-radius:999px;
+  padding:15px 25px;
+  cursor:pointer;
+  color:#76577d;
+  background:#fff8fc;
+  font:700 13px Arial,sans-serif;
+  letter-spacing:.04em;
+  box-shadow:0 8px 24px rgba(54,27,58,.2);
+  transition:transform .2s,box-shadow .2s;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(54,27,58,.28);
+}
+
+button:active { transform:scale(.98); }
+
+button:disabled {
+  opacity:.65;
+  cursor:default;
+  transform:none;
+}
+
+.message {
+  display:none;
+  margin-top:26px;
+  padding:22px 18px 18px;
+  border-radius:20px;
+  background:rgba(255,250,253,.94);
+  color:#74577a;
+  font:16px/1.8 Arial,sans-serif;
+  animation:fade .65s ease both;
+}
+
+.message.show { display:block; }
+
+.message strong {
+  display:block;
+  font:normal 27px Georgia,serif;
+  margin-bottom:8px;
+  color:#8b648f;
+}
+
+.signature {
+  margin-top:16px;
+  font:italic 15px Georgia,serif;
+  color:#956e98;
+}
+
+.footer {
+  margin-top:27px;
+  font:11px Arial,sans-serif;
+  letter-spacing:.12em;
+  opacity:.75;
+}
+
+/* SPECIAL THINGS SECTION */
+
+.special-section {
+  display:none;
+  margin-top:32px;
+  animation:fade .8s ease both;
+}
+
+.special-section.show { display:block; }
+
+.special-title {
+  font:normal clamp(27px,7vw,38px) Georgia,serif;
+  margin:0 0 10px;
+}
+
+.special-description {
+  font:14px/1.7 Arial,sans-serif;
+  color:#fff2fa;
+  margin:0 auto 24px;
+}
+
+.progress-area {
+  margin:20px auto;
+  max-width:340px;
+}
+
+.progress-text {
+  display:flex;
+  justify-content:space-between;
+  font:11px Arial,sans-serif;
+  letter-spacing:.12em;
+  margin-bottom:9px;
+  opacity:.9;
+}
+
+.progress-track {
+  width:100%;
+  height:6px;
+  border-radius:20px;
+  background:rgba(255,255,255,.22);
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:#fff4fa;
+  border-radius:20px;
+  transition:width .5s ease;
+}
+
+.feature-card {
+  min-height:190px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:25px;
+  background:rgba(255,255,255,.16);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px 15px;
+  margin:20px 0;
+  box-shadow:0 15px 40px rgba(54,27,58,.14);
+  transition:background .5s ease;
+}
+
+.feature-number {
+  font:12px Arial,sans-serif;
+  letter-spacing:.25em;
+  opacity:.8;
+  margin-bottom:15px;
+}
+
+.feature-name {
+  font:normal clamp(30px,8vw,44px) Georgia,serif;
+  text-shadow:0 4px 15px rgba(70,35,75,.15);
+  animation:featureReveal .65s ease both;
+}
+
+.feature-emoji {
+  font-size:32px;
+  margin-top:15px;
+  animation:float 3s ease-in-out infinite;
+}
+
+.next-button {
+  min-width:190px;
+  margin-top:8px;
+}
+
+.hint {
+  font:11px Arial,sans-serif;
+  letter-spacing:.1em;
+  opacity:.75;
+  margin-top:18px;
+}
+
+/* FINAL GRID */
+
+.all-features {
+  display:none;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin-top:24px;
+  animation:fade .8s ease both;
+}
+
+.all-features.show { display:grid; }
+
+.feature-item {
+  min-height:90px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:12px 7px;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:17px;
+  background:rgba(255,255,255,.16);
+  animation:rise .55s ease both;
+}
+
+.feature-item span:first-child { font-size:22px; }
+
+.feature-item span:last-child {
+  font:13px Arial,sans-serif;
+  letter-spacing:.03em;
+}
+
+.final-message {
+  display:none;
+  margin-top:25px;
+  font:normal clamp(20px,5vw,27px) Georgia,serif;
+  line-height:1.5;
+  animation:fade 1s ease both;
+}
+
+.final-message.show { display:block; }
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:drift linear forwards;
+  opacity:.8;
+  z-index:10;
+}
+
+.sparkle { color:#ffe7a8; }
+
+@keyframes rise {
+  from { opacity:0;transform:translateY(22px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+@keyframes fade {
+  from { opacity:0;transform:translateY(8px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+@keyframes featureReveal {
+  from { opacity:0;transform:scale(.75) translateY(15px); }
+  to { opacity:1;transform:scale(1) translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-9px); }
+}
+
+@keyframes drift {
+  to { transform:translateY(-110vh) rotate(25deg);opacity:0; }
+}
+
+@media(max-width:380px) {
+  body { padding:14px; }
+  .card { padding:28px 17px; }
+  .all-features { gap:8px; }
+  .feature-item { min-height:82px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div class="glow one"></div><div class="glow two"></div>
-  <main class="card">
-    <div class="eyebrow">A little something for you</div>
-    <h1>Hey, Menna <span class="sparkle">✦</span></h1>
-    <p class="subtitle">Some days are special… and some people make the day even more beautiful.</p>
-    <div class="cake" aria-hidden="true">🎂</div>
-    <p class="subtitle">I made this little surprise just to make you smile.</p>
-    <button id="surpriseBtn" type="button">OPEN YOUR SURPRISE ♡</button>
-    <section class="message" id="message" aria-live="polite">
-      <strong>Happy Birthday! 🤍</strong>
-      Wishing you a year filled with happiness, beautiful moments, success, and everything your heart hopes for.
-      <div class="signature">Keep shining ✨</div>
-    </section>
-    <div class="footer">MADE WITH A LITTLE EXTRA CARE · 2026</div>
-  </main>
-  <script>
-    const button = document.getElementById('surpriseBtn');
-    const message = document.getElementById('message');
-    button.addEventListener('click', () => {
-      message.classList.add('show');
-      button.textContent = 'A LITTLE MORE HAPPINESS ♡';
-      button.disabled = true;
-      for (let i = 0; i < 24; i++) {
-        setTimeout(() => {
-          const heart = document.createElement('span');
-          heart.className = 'heart';
-          heart.textContent = ['♡','♥','✦','✨'][Math.floor(Math.random()*4)];
-          heart.style.left = Math.random()*100 + 'vw';
-          heart.style.fontSize = (14 + Math.random()*20) + 'px';
-          heart.style.animationDuration = (3 + Math.random()*3) + 's';
-          document.body.appendChild(heart);
-          setTimeout(() => heart.remove(), 6500);
-        }, i*90);
-      }
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<main class="card">
+
+  <!-- WELCOME SCREEN -->
+
+  <div class="eyebrow">A little something for you</div>
+
+  <h1>Hey, Menna <span class="sparkle">✦</span></h1>
+
+  <p class="subtitle">
+    Some days are special… and some people make the day even more beautiful.
+  </p>
+
+  <div class="cake" aria-hidden="true">🎂</div>
+
+  <p class="subtitle">
+    I made this little surprise just to make you smile.
+  </p>
+
+  <button id="surpriseBtn" type="button">
+    OPEN YOUR SURPRISE ♡
+  </button>
+
+  <!-- BIRTHDAY MESSAGE -->
+
+  <section class="message" id="message" aria-live="polite">
+    <strong>Happy Birthday! 🤍</strong>
+    Wishing you a year filled with happiness, beautiful moments,
+    success, and everything your heart hopes for.
+    <div class="signature">Keep shining ✨</div>
+  </section>
+
+  <!-- SPECIAL THINGS INTRO -->
+
+  <section class="special-section" id="specialSection">
+
+    <div class="eyebrow">A little reminder for you</div>
+
+    <h2 class="special-title">10 Things That Make You Special ♡</h2>
+
+    <p class="special-description">
+      There are so many wonderful things about you.
+      Here are just ten of them.
+    </p>
+
+    <div class="progress-area">
+      <div class="progress-text">
+        <span>YOUR SPECIAL MOMENTS</span>
+        <span id="progressCount">0 / 10</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="feature-card" id="featureCard">
+      <div class="feature-number" id="featureNumber">
+        READY?
+      </div>
+
+      <div class="feature-name" id="featureName">
+        Discover Something ♡
+      </div>
+
+      <div class="feature-emoji" id="featureEmoji">💜</div>
+    </div>
+
+    <button class="next-button" id="nextFeatureBtn" type="button">
+      DISCOVER THE FIRST ONE ♡
+    </button>
+
+    <div class="hint" id="featureHint">
+      TAP TO DISCOVER THE NEXT ONE
+    </div>
+
+    <!-- ALL TEN FEATURES -->
+
+    <div class="all-features" id="allFeatures"></div>
+
+    <div class="final-message" id="finalMessage">
+      YOU ARE ALL OF THESE AND SO MUCH MORE ♡
+      <div class="signature">Never stop being you ✨</div>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    MADE WITH A LITTLE EXTRA CARE · 2026
+  </div>
+
+</main>
+
+<script>
+const button = document.getElementById('surpriseBtn');
+const message = document.getElementById('message');
+const specialSection = document.getElementById('specialSection');
+
+const nextButton = document.getElementById('nextFeatureBtn');
+const featureNumber = document.getElementById('featureNumber');
+const featureName = document.getElementById('featureName');
+const featureEmoji = document.getElementById('featureEmoji');
+const featureHint = document.getElementById('featureHint');
+
+const progressCount = document.getElementById('progressCount');
+const progressFill = document.getElementById('progressFill');
+const allFeatures = document.getElementById('allFeatures');
+const finalMessage = document.getElementById('finalMessage');
+
+const features = [
+  { name:"Beautiful", emoji:"🌸" },
+  { name:"Ambitious", emoji:"✨" },
+  { name:"Well-mannered", emoji:"🤍" },
+  { name:"Amazing", emoji:"💫" },
+  { name:"Outstanding", emoji:"🎓" },
+  { name:"Attractive", emoji:"🌷" },
+  { name:"Stubborn", emoji:"😂" },
+  { name:"Gentle", emoji:"💜" },
+  { name:"Elegant", emoji:"👑" },
+  { name:"Supportive", emoji:"🫶" }
+];
+
+let currentFeature = 0;
+
+function createHearts(amount = 24) {
+  for (let i = 0; i < amount; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+
+      heart.textContent =
+        ['♡','♥','✦','✨'][Math.floor(Math.random() * 4)];
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6500);
+    }, i * 90);
+  }
+}
+
+// OPEN BIRTHDAY MESSAGE
+
+button.addEventListener('click', () => {
+  message.classList.add('show');
+
+  button.textContent = 'A LITTLE MORE HAPPINESS ♡';
+  button.disabled = true;
+
+  specialSection.classList.add('show');
+
+  createHearts(24);
+
+  setTimeout(() => {
+    specialSection.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
     });
-  </script>
+  }, 400);
+});
+
+// REVEAL ONE FEATURE PER CLICK
+
+nextButton.addEventListener('click', () => {
+
+  if (currentFeature >= features.length) return;
+
+  const feature = features[currentFeature];
+
+  document.body.className = 'color-' + (currentFeature + 1);
+
+  featureNumber.textContent =
+    'SPECIAL THING ' + (currentFeature + 1) + ' / 10';
+
+  featureName.textContent = feature.name;
+  featureEmoji.textContent = feature.emoji;
+
+  // Restart the reveal animation
+  featureName.style.animation = 'none';
+  void featureName.offsetWidth;
+  featureName.style.animation = 'featureReveal .65s ease both';
+
+  currentFeature++;
+
+  progressCount.textContent = currentFeature + ' / 10';
+  progressFill.style.width = (currentFeature * 10) + '%';
+
+  createHearts(5);
+
+  if (currentFeature < features.length) {
+    nextButton.textContent = 'DISCOVER THE NEXT ONE ♡';
+  } else {
+    nextButton.textContent = 'SEE THEM ALL ♡';
+    featureHint.textContent = 'ONE MORE LITTLE SURPRISE';
+  }
+
+  if (currentFeature === features.length) {
+    nextButton.disabled = false;
+  }
+});
+
+// SHOW ALL TEN FEATURES
+
+nextButton.addEventListener('click', () => {
+
+  if (currentFeature !== features.length) return;
+
+  allFeatures.innerHTML = '';
+
+  features.forEach((feature, index) => {
+    const item = document.createElement('div');
+    item.className = 'feature-item';
+
+    const emoji = document.createElement('span');
+    emoji.textContent = feature.emoji;
+
+    const name = document.createElement('span');
+    name.textContent = feature.name;
+
+    item.style.animationDelay = (index * 0.08) + 's';
+
+    item.appendChild(emoji);
+    item.appendChild(name);
+
+    allFeatures.appendChild(item);
+  });
+
+  allFeatures.classList.add('show');
+  finalMessage.classList.add('show');
+
+  nextButton.style.display = 'none';
+  featureHint.style.display = 'none';
+
+  featureNumber.textContent = 'ALL 10 SPECIAL THINGS ♡';
+  featureName.textContent = 'Simply Wonderful';
+  featureEmoji.textContent = '💖';
+
+  createHearts(35);
+
+  setTimeout(() => {
+    allFeatures.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  }, 300);
+});
+
+</script>
+
 </body>
 </html>
